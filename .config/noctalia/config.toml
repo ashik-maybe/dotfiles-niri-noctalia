@@ -88,6 +88,7 @@ polkit_agent = true
 popup_borders = false
 screen_time_enabled = false
 telemetry_enabled = false
+time_format = "{:%-I:%M %p}"
 
     [shell.greeter_sync]
     auto_sync = true
@@ -158,7 +159,7 @@ enabled = false
 show_label = false
 
 [widget.clock]
-format = "{:%H:%M %m/%d/%y}"
+format = "{:%-I:%M %p %m/%d/%y}"
 
 [widget.control-center]
 glyph = "crop-1-1"
