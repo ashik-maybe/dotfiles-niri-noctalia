@@ -8,3 +8,17 @@ include optional=true "noctalia.kdl"
 // (close/minimize/maximize). Explicit false overrides Ultramarine's
 // prefer-no-csd; restart apps after changing this to fully apply.
 prefer-no-csd false
+
+// Touchpad: tap-to-click, disable while typing, natural scroll (kept from
+// Ultramarine), plus drag-lock (tap-drag doesn't drop when you lift) and
+// middle-emulation (L+R click = middle click). Complete block on purpose:
+// pointing-device sections don't merge across includes.
+input {
+    touchpad {
+        tap
+        dwt
+        drag-lock
+        natural-scroll
+        middle-emulation
+    }
+}
