@@ -40,3 +40,7 @@ window-rule {
     default-window-height { fixed 270; }
     default-floating-position x=16 y=16 relative-to="bottom-right"
 }
+
+cursor {
+    hide-when-typing
+}
