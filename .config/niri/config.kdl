@@ -9,10 +9,11 @@ include optional=true "noctalia.kdl"
 // prefer-no-csd; restart apps after changing this to fully apply.
 prefer-no-csd false
 
-// Touchpad: tap-to-click, disable while typing, natural scroll (kept from
-// Ultramarine), plus drag-lock (tap-drag doesn't drop when you lift) and
-// middle-emulation (L+R click = middle click). Complete block on purpose:
-// pointing-device sections don't merge across includes.
+// Touchpad: matched to GNOME/mutter feel on the Synaptics pad (speed 0.3,
+// adaptive acceleration, clickfinger clicks, tap-to-click, disable while
+// typing, natural + two-finger scroll). No drag-lock or middle-emulation
+// (off in GNOME). Complete block on purpose: pointing-device sections
+// don't merge across includes, so tap/dwt/natural-scroll repeat defaults.
 input {
     // Focus follows the pointer, but never scrolls the view to do it.
     focus-follows-mouse max-scroll-amount="0%"
@@ -20,8 +21,10 @@ input {
     touchpad {
         tap
         dwt
-        drag-lock
         natural-scroll
-        middle-emulation
+        accel-speed 0.3
+        accel-profile "adaptive"
+        click-method "clickfinger"
+        scroll-method "two-finger"
     }
 }
