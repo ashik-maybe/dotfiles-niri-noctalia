@@ -1,0 +1,8 @@
+# Keep repo-only files out of $HOME when running `stow .`
+# (.stow-local-ignore itself is always ignored by Stow.)
+\.git
+\.gitignore
+\.gitmodules
+^/README.*
+^/LICENSE.*
+^/COPYING.*

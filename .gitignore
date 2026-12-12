@@ -1,0 +1,15 @@
+# Caches / state / logs — runtime junk, never commit
+.cache/
+/.local/state/
+*.log
+
+# Editor / OS junk
+*~
+*.swp
+.DS_Store
+
+# Secrets — never commit keys or tokens
+*.key
+*.pem
+*secret*
+*token*

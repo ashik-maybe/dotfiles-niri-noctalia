@@ -1,0 +1,5 @@
+include "/etc/niri/config.kdl"
+include optional=true "noctalia.kdl"
+
+// the default configs live in /etc/niri/
+// whatever you put below overwrites them
