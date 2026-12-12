@@ -122,8 +122,7 @@ popup_borders = false
 [theme]
 builtin = "Noctalia"
 community_palette = "ADW"
-custom_palette = "Ultramarine"
-source = "custom"
+source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
@@ -142,8 +141,6 @@ transition = [ "wipe" ]
     path = "/usr/share/backgrounds/default-dark.png"
 
     [[wallpaper.favorite]]
-    custom_palette = "Ultramarine"
-    palette_source = "custom"
     path = "/usr/share/backgrounds/default-dark.png"
     theme_mode = "dark"
 
