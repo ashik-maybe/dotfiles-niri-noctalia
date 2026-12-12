@@ -21,6 +21,7 @@ input {
     touchpad {
         tap
         dwt
+        dwtp
         natural-scroll
         accel-speed 0.3
         accel-profile "adaptive"
