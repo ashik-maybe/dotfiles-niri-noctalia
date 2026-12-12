@@ -14,6 +14,9 @@ prefer-no-csd false
 // middle-emulation (L+R click = middle click). Complete block on purpose:
 // pointing-device sections don't merge across includes.
 input {
+    // Focus follows the pointer, but never scrolls the view to do it.
+    focus-follows-mouse max-scroll-amount="0%"
+
     touchpad {
         tap
         dwt
