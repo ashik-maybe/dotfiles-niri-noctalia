@@ -3,3 +3,8 @@ include optional=true "noctalia.kdl"
 
 // the default configs live in /etc/niri/
 // whatever you put below overwrites them
+
+// Window decorations: let apps draw their own titlebars and buttons
+// (close/minimize/maximize). Explicit false overrides Ultramarine's
+// prefer-no-csd; restart apps after changing this to fully apply.
+prefer-no-csd false
