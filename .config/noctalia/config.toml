@@ -86,6 +86,8 @@ niri_overview_close_on_launch_enabled = true
 niri_overview_type_to_launch_enabled = true
 polkit_agent = true
 popup_borders = false
+screen_time_enabled = false
+telemetry_enabled = false
 
     [shell.greeter_sync]
     auto_sync = true
@@ -96,6 +98,7 @@ popup_borders = false
     default_view = "all"
     search_position = "top"
     show_navigation_labels = false
+    track_usage = false
 
         [shell.launcher.providers.emoji]
         global = false
