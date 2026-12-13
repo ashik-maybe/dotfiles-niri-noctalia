@@ -2,6 +2,10 @@
 # GUI overrides in ~/.local/state/noctalia/settings.toml take precedence;
 # durable settings belong in this file. Commented lines are inactive
 # documented options (defaults shown) — uncomment to apply.
+# Common IPC (used by Ultramarine niri binds): noctalia msg panel-toggle
+# launcher|control-center|session, settings-toggle, session lock, volume-up/down,
+# volume-mute, mic-mute, brightness-up/down, media toggle/stop/previous/next,
+# screenshot-region|fullscreen|window, window-switcher hold [reverse].
 # Overview backdrop: blurred wallpaper layer shown behind niri overview
 [backdrop]
 enabled = true
@@ -15,6 +19,13 @@ center = [ "taskbar" ]
 concave_edge_corners = false
 end = [ "tray", "notifications", "keybinds", "group:g1", "clock", "control-center" ]
 font_family = "Noto Sans"
+# corner_radius_scale = 1.0   # default: 0 square .. 2 extra rounded
+# show_close_buttons = true   # default
+# popup_shadows = true        # default (uses [shell.shadow] below)
+# app_icon_source = "desktop" # default: "desktop" | "window"
+# [shell.animation] enabled = true (default), speed = 1.0 (default)
+# [shell.shadow] direction = "down" (default), alpha = 0.55 (default)
+# [shell.screen_corners] enabled = false (default), size = 32 (default)
 font_scale = 1.05
 margin_edge = 4
 margin_ends = 8
@@ -58,6 +69,14 @@ hidden_tabs = [ "audio", "screen-time" ]
 [dock]
 radius_top_left = 12
 radius_top_right = 12
+# enabled = false          # default: dock off (shipped radii above differ from default 16)
+# position = "bottom"      # default: "top"|"bottom"|"left"|"right"
+# icon_size = 48           # default
+# pinned = []              # desktop ids / StartupWMClass / app names
+# show_running = true      # default
+# auto_hide = false        # default; smart_auto_hide = false (default)
+# magnification = true     # default, scale 1.45
+# launcher_position = "none" # default: "none" | "start" | "end"
 
 # Mouse to bottom-left corner opens the launcher
 [hot_corners.bottom_left]
@@ -82,10 +101,21 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     enabled = true
     timeout = 660.0
 
+# Lock screen (section unset in shipped config; defaults shown):
+# [lockscreen]
+# enabled = true
+# lock_before_suspend = true
+# grace_period_seconds = 0   # 1..60 = passwordless movement window (opt-in)
+# fingerprint = true
+# blurred_desktop = false
+# transition = ["fade", "wipe"] # default pool has 12 effects; [] disables
+# transition_duration = 1500    # ms
 # Location and sunrise/sunset schedule (used by theme auto mode)
 [location]
 custom_schedule = false
 
+# Notifications daemon/history: [notification] section unset in the
+# shipped config, so documented defaults apply; see Services > Notifications.
 # kenn/keybind-cheatsheet plugin placement
 [plugin_settings."kenn/keybind-cheatsheet"]
 cheatsheet_placement = "attached"
@@ -102,6 +132,13 @@ setup_wizard_enabled = false
 button_borders = false
 card_borders = false
 font_family = "Noto Sans"
+# corner_radius_scale = 1.0   # default: 0 square .. 2 extra rounded
+# show_close_buttons = true   # default
+# popup_shadows = true        # default (uses [shell.shadow] below)
+# app_icon_source = "desktop" # default: "desktop" | "window"
+# [shell.animation] enabled = true (default), speed = 1.0 (default)
+# [shell.shadow] direction = "down" (default), alpha = 0.55 (default)
+# [shell.screen_corners] enabled = false (default), size = 32 (default)
 input_borders = false
 niri_overview_close_on_launch_enabled = true
 niri_overview_type_to_launch_enabled = true
@@ -134,6 +171,12 @@ time_format = "{:%-I:%M %p}"
 
     [shell.panel]
     border_width = 0.0
+    # transparency_mode = "solid" # default: "solid" | "soft" | "glass"
+    # borders = true              # default
+    # shadow = true               # default
+    # list_item_background = false # default
+    # floating_layer = "overlay"  # default
+    # floating_offset = 8         # default px
     clipboard_placement = "attached"
     clipboard_position = "bottom_right"
     control_center_position = "bottom_right"
