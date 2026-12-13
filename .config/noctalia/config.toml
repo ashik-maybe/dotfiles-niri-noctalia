@@ -1,7 +1,14 @@
+# Noctalia configuration (Ultramarine shipped base + local tweaks).
+# GUI overrides in ~/.local/state/noctalia/settings.toml take precedence;
+# durable settings belong in this file. Commented lines are inactive
+# documented options (defaults shown) — uncomment to apply.
+# Overview backdrop: blurred wallpaper layer shown behind niri overview
 [backdrop]
 enabled = true
 tint_intensity = 0.0
+# blur_intensity = 0.5     # default: backdrop blur strength, 0..1
 
+# Bottom bar: widget lanes, capsule style, margins
 [bar.default]
 capsule = true
 center = [ "taskbar" ]
@@ -12,6 +19,10 @@ font_scale = 1.05
 margin_edge = 4
 margin_ends = 8
 position = "bottom"
+# auto_hide = false        # default
+# layer = "top"            # "top" | "overlay" | "auto"
+# background_opacity = 1.0 # default
+# reserve_space = true     # default: windows avoid the bar area
 shadow = false
 start = [ "launcher", "workspaces" ]
 thickness = 42
@@ -29,24 +40,30 @@ widget_spacing = 5
     padding = 6.0
     widget_spacing = 6
 
+# Bluetooth widget behaviour
 [bluetooth]
 connection_notifications = true
 
+# Calendar panel
 [calendar]
 
+# Control Center tabs and cards
 [control_center]
 hidden_tabs = [ "audio", "screen-time" ]
 
     [control_center.calendar]
     show_events_card = false
 
+# Dock appearance
 [dock]
 radius_top_left = 12
 radius_top_right = 12
 
+# Mouse to bottom-left corner opens the launcher
 [hot_corners.bottom_left]
 action = "launcher"
 
+# Idle actions: lock, screen-off, suspend timers
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 
@@ -65,17 +82,21 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     enabled = true
     timeout = 660.0
 
+# Location and sunrise/sunset schedule (used by theme auto mode)
 [location]
 custom_schedule = false
 
+# kenn/keybind-cheatsheet plugin placement
 [plugin_settings."kenn/keybind-cheatsheet"]
 cheatsheet_placement = "attached"
 cheatsheet_position = "auto"
 compositor = "niri"
 
+# Enabled plugins
 [plugins]
 enabled = [ "kenn/keybind-cheatsheet" ]
 
+# Shell-wide settings: borders, fonts, launcher, panels, screenshots, privacy
 [shell]
 setup_wizard_enabled = false
 button_borders = false
@@ -91,6 +112,8 @@ telemetry_enabled = false
 offline_mode = true
 launch_apps_as_systemd_services = true
 time_format = "{:%-I:%M %p}"
+# external_ip_enabled = false # default: public-IP lookup in network UI
+# show_location = true     # default: location text/coords (weather is off below)
 
     [shell.greeter_sync]
     auto_sync = true
@@ -125,18 +148,29 @@ time_format = "{:%-I:%M %p}"
     [shell.window_switcher]
     style = "compact"
 
+# Palette source/mode and app theming templates
 [theme]
 builtin = "Noctalia"
 community_palette = "ADW"
 source = "builtin"
 wallpaper_scheme = "m3-content"
+# mode = "dark"            # default: "dark" | "light" | "auto" (sunrise/sunset schedule)
+# pure_black_dark = false  # default
+# terminal_colors = "palette" # default: "palette" | "standard"
+# sync_color_scheme = true # default: write GNOME color-scheme for apps
 
     [theme.templates]
     builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "niri", "luciole" ]
     community_ids = [ "pywalfox", "fastfetch", "starship", "thunderbird" ]
 
+# Wallpaper directory, default image, favourites, rotation
 [wallpaper]
 directory = "/usr/share/backgrounds/ultramarine-linux"
+# fill_mode = "crop"       # default: "center"|"crop"|"fit"|"stretch"|"repeat"|"span"
+# fill_color = "surface"   # default "#111111"; a palette role is preferred
+# transition_duration = 1500 # ms, default
+# directory_dark = ""      # optional per-theme-mode directories
+# directory_light = ""
 edge_smoothness = 0.0
 transition = [ "wipe" ]
 
@@ -154,14 +188,17 @@ transition = [ "wipe" ]
     path = "/usr/share/backgrounds/default.png"
     theme_mode = "light"
 
+# Weather widget
 [weather]
 enabled = false
 
+# Per-widget options for widgets placed on the bar
 [widget.brightness]
 show_label = false
 
 [widget.clock]
 format = "{:%-I:%M %p %m/%d/%y}"
+# Format tokens: https://docs.noctalia.dev/noctalia/configuration/date-format-tokens/
 
 [widget.control-center]
 glyph = "crop-1-1"
