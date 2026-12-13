@@ -16,7 +16,7 @@ included below.
 ```text
 repo:      https://github.com/ashik-maybe/dotfiles-niri-noctalia.git
 deploy:    clone to ~/dotfiles-niri, then `stow .` from inside it
-versions:  niri 26.04, umbriel 1.0.0, noctalia v5.7.0, luciole nightly (Terra)
+versions:  niri 26.04, umbriel 1.0.0, noctalia v5.7.0, luciole 1.1.0 (Terra)
 validate:  niri validate -c ~/.config/niri/config.kdl
            noctalia config validate ~/.config/noctalia/config.toml
            umbriel config validate
@@ -81,14 +81,14 @@ Optional Luciole file manager (Terra is preconfigured on the
 Ultramarine Niri image):
 
 ```sh
-sudo dnf install -y luciole-nightly
+sudo dnf install -y luciole
 ```
 
 ### B. Fedora + Terra
 
 ```sh
 sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
-sudo dnf install -y git stow niri noctalia umbriel xdg-desktop-portal-umbriel luciole-nightly
+sudo dnf install -y git stow niri noctalia umbriel xdg-desktop-portal-umbriel luciole
 git clone https://github.com/ashik-maybe/dotfiles-niri-noctalia.git ~/dotfiles-niri
 cd ~/dotfiles-niri
 stow -n -v .   # dry run
