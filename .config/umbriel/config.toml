@@ -80,6 +80,11 @@ autostart = ["noctalia"]
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
 #
+# Allow applications to draw their own decorations (titlebars/buttons),
+# matching niri. Umbriel's bar below covers apps with no preference.
+[appearance]
+prefer_no_csd = false
+
 [appearance.blur]
 radius = 3
 
@@ -87,9 +92,12 @@ radius = 3
 # Set to false to ignore their requests by default; window rules can override it.
 # client_requests = true
 
-# Optional title bar with modifier-free dragging and floating frame resizing.
-# [appearance.title_bar]
-# mode = "on" # Follow client decoration preferences.
+# Title bar with modifier-free dragging and floating frame resizing.
+# Local choice: follow client decoration preferences — apps with their
+# own headerbar keep it (no duplicates), apps with no preference get
+# Umbriel's bar with minimize/maximize/close buttons.
+[appearance.title_bar]
+mode = "on"
 # Use "negotiated" to hide bars on Wayland windows that do not negotiate decorations.
 # Use "forced" to always show bars, or "off" to hide them. Window rules can override this.
 # height = 28
@@ -742,7 +750,7 @@ action = "overview-open"
 # drag_opacity = 0.75
 # opaque_fullscreen = true
 # outer_border_width = 0
-# prefer_no_csd = true
+# prefer_no_csd = true        # overridden to false under [appearance] above
 # [appearance.shadow]
 # offset_x = 2
 # offset_y = 2
