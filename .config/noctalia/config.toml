@@ -257,6 +257,11 @@ transition = [ "wipe" ]
 [weather]
 enabled = false
 
+# Sections unset in the shipped config (documented defaults apply):
+# [audio], [location] schedules, [nightlight], [system-monitor],
+# [storage] encrypted-storage key source, [accessibility] ui/font scale,
+# desktop widgets, OSD and session-menu settings.
+# See Services/Desktop docs under https://docs.noctalia.dev/noctalia/
 # Shared widget keys (any [widget.<name>], defaults shown):
 # type = "<widget-type>", enabled = true, scale = 1.0, font_scale = 1.0,
 # custom_label = "", show_glyph = true, peek = false,
@@ -273,6 +278,9 @@ show_label = false
 
 [widget.clock]
 format = "{:%-I:%M %p %m/%d/%y}"
+# vertical_format = ""       # default: format with ":" split over lines
+# tooltip_format = ""        # default: hover format
+# timezone = ""              # default: system local time
 # Format tokens: https://docs.noctalia.dev/noctalia/configuration/date-format-tokens/
 
 [widget.control-center]
@@ -295,9 +303,20 @@ hide_when_no_unread = true
 icon_scale = 1.4
 item_spacing = 6
 show_all_outputs = true
+# pinned = []                # desktop ids kept when not running (flat strip)
+# show_running = true        # default
+# group_by_workspace = false # default; grouping needs workspace data from compositor
+# only_active_workspace = false # default
+# prefer_symbolic_icons = false # default
+# show_window_title = false  # default
+# colorize_icons = false     # default
+# Behaviour: left-click focus/launch, middle-click closes the window,
+# scroll focuses tasks, right-click Pin/Unpin/Minimise/Restore.
 
 [widget.volume]
 show_label = false
+# device = "output"          # default: "output" sink | "input" microphone
+# mute_color = "error"       # default
 
 [widget.workspaces]
 show_labels = false
