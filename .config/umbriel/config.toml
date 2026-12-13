@@ -202,6 +202,34 @@ numlock_toggle = true
 # "toggle-overlay" = ""
 
 # ==============================================================================
+# Pointer, focus and touchpad (local choices)
+# Focus follows the pointer sloppily (kept until the pointer moves again),
+# only for windows already fully on screen; hovered windows raise after
+# a 500 ms dwell instead of instantly while sweeping across them.
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+hover_raise_delay_ms = 500
+
+# Dragging a tiled window's border or adjacent gap resizes it from that
+# edge without a modifier (Umbriel-native; niri has no equivalent).
+[input]
+tiled_edge_resize = true
+
+# Touchpad: tap clicks (2-finger = right, 3-finger = middle via the tap
+# map), two-finger scrolling, and drag-lock that ends shortly after
+# lifting ("timeout" — between GNOME-off and sticky).
+[input.touchpad]
+tap = true
+tap_button_map = "left_right_middle"
+drag_lock = "timeout"
+scroll_method = "two_finger"
+
+# Hide the cursor while typing (pointer motion brings it back).
+[input.cursor]
+hide_when_typing = true
+
+# ==============================================================================
 # Keybinds
 # Defining this table replaces the built-in bind set, so every active bind that
 # should remain available is listed here.
