@@ -89,6 +89,7 @@ popup_borders = false
 screen_time_enabled = false
 telemetry_enabled = false
 offline_mode = true
+launch_apps_as_systemd_services = true
 time_format = "{:%-I:%M %p}"
 
     [shell.greeter_sync]
