@@ -59,6 +59,13 @@ input {
     }
 }
 
+// Recent-windows switcher appears instantly on Alt+Tab.
+// (Debounce stays at the 750ms default, which keeps windows crossed
+// by focus-follows-mouse out of the recent list.)
+recent-windows {
+    open-delay-ms 0
+}
+
 // With application-drawn decorations (prefer-no-csd false above),
 // draw borders around windows instead of as a filled rectangle
 // behind them — otherwise CSD apps show a double frame.
