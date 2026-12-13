@@ -140,3 +140,25 @@ time_format = "12h"
 # thumbnail_policy = "local"        # "never" | "local" | "all"
 # thumbnail_max_file_mib = 64
 # thumbnail_cache_mib = 1024
+
+# --- Keyboard shortcuts (inactive examples; F1 in Luciole lists current binds) ---
+# Chords live in [browser.keybinds]; each command takes up to four chords,
+# an empty array unassigns it, omitted commands keep defaults. Super
+# combinations belong to the compositor and are rejected; two commands in
+# the same scope cannot share a chord. An unknown command id or malformed
+# chord invalidates the whole file — validate after editing.
+# [browser.keybinds]
+# search = ["Ctrl+F", "Ctrl+K"]
+# open_in_new_tab = ["Ctrl+Return"]
+# open_in_other_pane = ["Ctrl+Alt+Return"]
+# open_in_new_window = ["Shift+Return"]
+# copy_target_path = ["Ctrl+Alt+C"]
+# zoom_in = ["Ctrl+equal", "Ctrl+plus"]
+# quick_preview = []
+
+# --- Icons, fonts, scripts (behaviour notes, no keys) ---
+# Icons follow the desktop icon theme (GTK settings.ini fallback);
+# themes declaring FollowsColorScheme=true recolour folders/mono icons
+# from colors.toml. Text follows GNOME font-name or gtk-font-name in
+# ~/.config/gtk-3.0/settings.ini (then gtk-4.0), else sans-serif 14px.
+# Custom context-menu actions are scripts in ~/.local/share/luciole/scripts/.
