@@ -49,6 +49,7 @@ input {
         tap
         dwt
         dwtp
+        tap-button-map "left-right-middle"
         natural-scroll
         accel-speed 0.3
         accel-profile "adaptive"
