@@ -80,10 +80,12 @@ autostart = ["noctalia"]
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
 #
-# Allow applications to draw their own decorations (titlebars/buttons),
-# matching niri. Umbriel's bar below covers apps with no preference.
+# Ask apps that support it to leave decorations to Umbriel, whose
+# title bar below then draws the single frame with buttons. Apps that
+# insist on their own headerbar keep it (mode="on" follows their
+# preference, so no duplicates either way).
 [appearance]
-prefer_no_csd = false
+prefer_no_csd = true
 
 [appearance.blur]
 radius = 3
@@ -758,7 +760,7 @@ action = "overview-open"
 # drag_opacity = 0.75
 # opaque_fullscreen = true
 # outer_border_width = 0
-# prefer_no_csd = true        # overridden to false under [appearance] above
+# prefer_no_csd = true        # active value under [appearance] above
 
 # --- appearance.shadow ---
 # offset_x = 2
