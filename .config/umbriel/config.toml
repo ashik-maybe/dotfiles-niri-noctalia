@@ -189,9 +189,11 @@ numlock_toggle = true
 # Touchpad swipes per finger count and direction: "workspaces", "overview",
 # "overview_spread", or "none". https://docs.noctalia.dev/umbriel/input/#touchpad-gestures
 #
-# [input.touchpad.gestures.four_finger]
-# up = "overview"
-# down = "overview_spread"
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+left = "overview"
+right = "overview_spread"
 
 # ==============================================================================
 # Global shortcut overrides use exact application and shortcut IDs.
