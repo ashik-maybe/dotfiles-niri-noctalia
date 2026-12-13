@@ -59,6 +59,13 @@ input {
     }
 }
 
+// With application-drawn decorations (prefer-no-csd false above),
+// draw borders around windows instead of as a filled rectangle
+// behind them — otherwise CSD apps show a double frame.
+window-rule {
+    draw-border-with-background false
+}
+
 // Firefox Picture-in-Picture: float small at the bottom-right
 // (above the bar) instead of opening tiled mid-layout.
 window-rule {
