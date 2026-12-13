@@ -99,6 +99,12 @@ cursor {
     hide-when-typing
 }
 
+// Files: Mod+E opens Luciole (replaces the distro Nautilus bind;
+// all other stock binds untouched — binds merge per chord across includes).
+binds {
+    Mod+E repeat=false hotkey-overlay-title="Open Files: Luciole" { spawn "luciole"; }
+}
+
 // ---------------------------------------------------------------------------
 // Commented option catalog (inactive).
 //
