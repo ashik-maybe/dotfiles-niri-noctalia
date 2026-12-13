@@ -1162,3 +1162,359 @@ action = "overview-open"
 # back_and_forth = false
 # cross_output_switch = "focus"
 # empty_above = false
+
+# --- Appendix top-up (schema re-diff 2026-12-14) ---
+# Options missing from the catalog above, same format. Generated from
+# `umbriel config schema --json` (Umbriel 1.0.0); already-covered keys skipped.
+
+# --- animation.beziers ---
+# <name> = []  # float_array
+
+# --- animation.border ---
+# curve = ""  # string
+# duration_ms = 0  # int (1..10000)
+# effect = ""  # string
+# enabled = true  # bool
+
+# --- animation ---
+# curve = ""  # string
+# duration_ms = 250  # int (1..10000)
+# enabled = true  # bool
+
+# --- animation.dialogs ---
+# curve = ""  # string
+# duration_ms = 250  # int (1..10000)
+# enabled = true  # bool
+
+# --- animation.dim_unfocused ---
+# curve = ""  # string
+# duration_ms = 250  # int (1..10000)
+# effect = ""  # string
+# enabled = true  # bool
+
+# --- animation.layers ---
+# curve = ""  # string
+# duration_ms = 250  # int (1..10000)
+# effect = ""  # string
+# enabled = false  # bool
+
+# --- animation.overview ---
+# curve = ""  # string
+# duration_ms = 0  # int (1..10000)
+# effect = ""  # string
+# enabled = true  # bool
+
+# --- animation.scratchpad ---
+# blur = false  # bool
+# curve = ""  # string
+# dim = 0.8  # float (0.0..1.0)
+# duration_ms = 0  # int (1..10000)
+# effect = ""  # string
+# enabled = true  # bool
+
+# --- animation.windows_in ---
+# curve = ""  # string
+# duration_ms = 0  # int (1..10000)
+# enabled = true  # bool
+# scale = 0.5  # float (0.1..1.0)
+# style = "popin"  # enum: popin | zoom | slide | fade | none
+
+# --- animation.windows_minimize ---
+# duration_ms = 0  # int (1..10000)
+
+# --- animation.windows_move ---
+# curve = ""  # string
+# duration_ms = 0  # int (1..10000)
+# enabled = true  # bool
+
+# --- animation.windows_out ---
+# curve = ""  # string
+# duration_ms = 0  # int (1..10000)
+# effect = ""  # string
+# enabled = true  # bool
+# scale = 0.8  # float (0.1..1.0)
+# style = "popin"  # enum: fade | slide | popin | zoom
+
+# --- animation.windows_resize ---
+# curve = ""  # string
+# duration_ms = 0  # int (1..10000)
+# enabled = true  # bool
+
+# --- animation.workspaces ---
+# enabled = true  # bool
+
+# --- appearance.blur ---
+# brightness = 0.9  # float (0.0..2.0)
+# enabled = true  # bool
+
+# --- appearance ---
+# border_width = 2  # int (0..100)
+# corner_radius = 10  # int (0..100)
+
+# --- appearance.shadow ---
+# enabled = true  # bool
+
+# --- appearance.tab_bar ---
+# corner_radius = -1  # int (-1..100)
+# position = "top"  # enum: top | bottom | left | right
+
+# --- appearance.title_bar ---
+# button_background = true  # bool
+# button_corner_radius = -1  # int (-1..100)
+# button_gap = 8  # int (0..100)
+# button_glyph = "hover"  # enum: always | hover | never
+# button_glyph_size = -1  # int (-1..128)
+# button_glyph_stroke = -1.0  # float (-1.0..16.0)
+# button_padding = -1  # int (-1..100)
+# button_position = "right"  # enum: left | right
+# button_size = -1  # int (-1..128)
+# buttons = ["minimize", "maximize", "close"]  # string_array
+# font = "sans 10"  # string
+# height = 28  # int (16..128)
+# title_align = "left"  # enum: left | center | right
+
+# --- colors ---
+# background = "#141419ff"  # color
+# shadow = "#0000007f"  # color
+
+# --- colors.border ---
+# focused = "#7aa3ffff"  # color
+# unfocused = "#292933ff"  # color
+
+# --- colors.tab_bar ---
+# active = "#7aa3ffff"  # color
+# background = "#1a1a1fff"  # color
+
+# --- colors.title_bar ---
+# background = "#292933ff"  # color
+
+# --- effects ---
+# cursor = ""  # string
+# in_capture = false  # bool
+# pool = {}  # map
+# preset = {}  # map
+# screen = ""  # string
+# screen_cast = ""  # string
+# window = ""  # string
+
+# --- effects.pool.<name> ---
+# choose = []  # string_array
+# kind = "border"  # enum: border | window | screen | cursor
+# selection = "unused_first"  # enum: unused_first | round_robin | random
+
+# --- effects.preset.<name> ---
+# kind = "animation"  # enum: animation | border | window | backdrop | screen | cursor
+# palette = false  # bool
+# radius = 0  # int (0..4096)
+# shader = ""  # string
+
+# --- effects.preset.<name>.light ---
+# spread = 0  # int (1..256)
+
+# --- environment ---
+# <name> = ""  # string
+
+# --- (root) ---
+# global_shortcuts = {}  # map
+# keybinds = {}  # map
+# output = {}  # map
+
+# --- global_shortcuts ---
+# <name> = {}  # map
+
+# --- global_shortcuts.<name> ---
+# <name> = ""  # string
+
+# --- hot_corners.bottom_left ---
+# action = ""  # string
+# delay_ms = 500  # int (0..10000)
+# enabled = false  # bool
+
+# --- hot_corners.bottom_right ---
+# action = ""  # string
+# delay_ms = 500  # int (0..10000)
+# enabled = false  # bool
+
+# --- hot_corners.top_right ---
+# action = ""  # string
+# delay_ms = 500  # int (0..10000)
+# enabled = false  # bool
+
+# --- input.cursor ---
+# size = 24  # int (1..512)
+# theme = ""  # string
+
+# --- input.device[] ---
+# enabled = false  # bool
+# layout = ""  # string
+# name = ""  # string
+
+# --- input.drag_edge_scroll ---
+# delay_ms = 100  # int (0..10000)
+# enabled = true  # bool
+
+# --- input.keyboard ---
+# layout = ""  # string
+
+# --- input.tablet ---
+# enabled = true  # bool
+# map_to_output = ""  # string
+
+# --- input.touchpad ---
+# enabled = true  # bool
+
+# --- input.touchpad.gestures.three_finger ---
+# down = "workspaces"  # enum: none | workspaces | overview | overview_spread
+# left = "workspaces"  # enum: none | workspaces | overview | overview_spread
+# right = "workspaces"  # enum: none | workspaces | overview | overview_spread
+# up = "workspaces"  # enum: none | workspaces | overview | overview_spread
+
+# --- keybinds ---
+# <name> = ""  # string_or_table
+
+# --- keybinds.<name> ---
+# action = ""  # string
+# allow_when_inhibited = false  # bool
+# allow_when_locked = false  # bool
+# repeat = true  # bool
+
+# --- layout ---
+# gap = 8  # int (0..500)
+
+# --- layout.master ---
+# position = "left"  # enum: left | right | center
+
+# --- layout.stacking.drop_zone_actions ---
+# bottom = "region"  # enum: region | maximize | none
+# bottom_right = "region"  # enum: region | maximize | none
+# left = "region"  # enum: region | maximize | none
+# right = "region"  # enum: region | maximize | none
+# top_left = "region"  # enum: region | maximize | none
+
+# --- layout.struts ---
+# bottom = 0  # int (-65535..65535)
+# left = 0  # int (-65535..65535)
+# right = 0  # int (-65535..65535)
+# top = 0  # int (-65535..65535)
+
+# --- output.<name> ---
+# color_profile = "none"  # string
+# enabled = true  # bool
+# hdr = "off"  # enum: off | on | auto | fullscreen
+# mode = ""  # string
+# position = []  # int_array (-100000..100000)
+# scale = 0.0  # float (0.25..4.0)
+# sdr_gamut = "native"  # enum: srgb | native
+# sdr_transfer = "gamma22"  # enum: gamma22 | srgb
+# vrr = "disabled"  # enum: disabled | always | fullscreen | fullscreen_any
+# workspaces = "dynamic"  # int_or_string_array (1..64)
+
+# --- output.<name>.layout ---
+# mode = "scrolling"  # enum: scrolling | dwindle | master | stacking
+
+# --- output.<name>.layout.scrolling ---
+# default_extent_fraction = 0.0  # float (0.1..4.0)
+
+# --- overview ---
+# shortcuts = true  # bool
+# zoom = 0.5  # float (0.1..0.75)
+
+# --- scratchpad[].layout ---
+# client_maximize = "column"  # enum: column | edges
+# extent_presets = []  # float_array (0.1..4.0)
+# gap = 0  # int (0..500)
+# mode = "scrolling"  # enum: scrolling | dwindle | master | stacking
+
+# --- scratchpad[].layout.master ---
+# position = "left"  # enum: left | right | center
+
+# --- scratchpad[].layout.scrolling ---
+# center_on_overview_select = false  # bool
+# default_extent_fraction = 0.0  # float (0.1..4.0)
+
+# --- scratchpad[].layout.stacking.drop_zone_actions ---
+# bottom = "region"  # enum: region | maximize | none
+# bottom_right = "region"  # enum: region | maximize | none
+# left = "region"  # enum: region | maximize | none
+# right = "region"  # enum: region | maximize | none
+# top = "region"  # enum: region | maximize | none
+# top_left = "region"  # enum: region | maximize | none
+
+# --- scratchpad[].layout.stacking ---
+# drop_zones = false  # bool
+
+# --- scratchpad[].layout.struts ---
+# bottom = 0  # int (-65535..65535)
+# left = 0  # int (-65535..65535)
+# right = 0  # int (-65535..65535)
+# top = 0  # int (-65535..65535)
+
+# --- scratchpad[].layout.tabs ---
+# default_display = "normal"  # enum: normal | tabbed
+# middle_click_closes = false  # bool
+# new_tab_position = "end"  # enum: end | after_active
+
+# --- security_context_rule[].match ---
+# app_id = ""  # string_or_string_array
+
+# --- window_rule[] ---
+# blur_ignore_alpha = 0.0  # float (0.0..1.0)
+# blur_optimized = false  # bool
+# blur_popups = false  # bool
+# dim_behind = 0.0  # float (0.0..1.0)
+# hdr = "off"  # enum: off | on | auto | fullscreen
+# opacity = 0.0  # float (0.0..1.0)
+# vrr = "disabled"  # enum: disabled | always | fullscreen
+
+# --- window_rule[].default_floating_size ---
+# height = 0.0  # float (0.1..1.0)
+# width = 0.0  # float (0.1..1.0)
+
+# --- window_rule[].match ---
+# is_cast_target = false  # bool
+# is_dialog = false  # bool
+# is_focused = false  # bool
+# is_maximized_to_edges = false  # bool
+# is_scratchpad = false  # bool
+# layout = ""  # enum_or_array
+# output = ""  # string_or_string_array
+
+# --- workspace[].layout ---
+# client_maximize = "column"  # enum: column | edges
+# extent_presets = []  # float_array (0.1..4.0)
+# gap = 0  # int (0..500)
+# mode = "scrolling"  # enum: scrolling | dwindle | master | stacking
+
+# --- workspace[].layout.master ---
+# position = "left"  # enum: left | right | center
+
+# --- workspace[].layout.scrolling ---
+# center_on_overview_select = false  # bool
+# default_extent_fraction = 0.0  # float (0.1..4.0)
+
+# --- workspace[].layout.stacking.drop_zone_actions ---
+# bottom = "region"  # enum: region | maximize | none
+# bottom_right = "region"  # enum: region | maximize | none
+# left = "region"  # enum: region | maximize | none
+# right = "region"  # enum: region | maximize | none
+# top = "region"  # enum: region | maximize | none
+# top_left = "region"  # enum: region | maximize | none
+
+# --- workspace[].layout.stacking ---
+# drop_zones = false  # bool
+
+# --- workspace[].layout.struts ---
+# bottom = 0  # int (-65535..65535)
+# left = 0  # int (-65535..65535)
+# right = 0  # int (-65535..65535)
+# top = 0  # int (-65535..65535)
+
+# --- workspace[].layout.tabs ---
+# default_display = "normal"  # enum: normal | tabbed
+# middle_click_closes = false  # bool
+# new_tab_position = "end"  # enum: end | after_active
+
+# --- workspace[] ---
+# name = ""  # string
+# order = 0  # int (-100000..100000)
+# output = ""  # string
