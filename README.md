@@ -88,6 +88,14 @@ Notes:
   `~/.local/state/noctalia/settings.toml`; Luciole:
   `~/.config/luciole/settings.toml`). Durable settings belong in
   the tracked files.
+- File choosers on the niri session prefer Luciole via the tracked
+  `~/.config/xdg-desktop-portal-portals.conf` (per-interface override
+  of the distro's `gnome;gtk` defaults; delete the file to revert).
+  The Umbriel session gets Luciole from the distro's own
+  `umbriel-portals.conf`.
+- Session restore on the niri session is the distro's nirinit
+  (seeded at `~/.config/nirinit/config.toml`, currently skipping
+  Steam); it is deliberately not tracked here.
 
 <details>
 <summary><strong>Guide for new users</strong></summary>
