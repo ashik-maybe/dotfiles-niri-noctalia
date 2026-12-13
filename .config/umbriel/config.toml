@@ -249,7 +249,7 @@ tap = true
 tap_button_map = "left_right_middle"
 drag_lock = "timeout"
 scroll_method = "two_finger"
-disable_on_external_mouse = true
+disable_on_external_mouse = false # local: pad stays active alongside an external mouse
 
 # Hide the cursor while typing (pointer motion brings it back).
 [input.cursor]
