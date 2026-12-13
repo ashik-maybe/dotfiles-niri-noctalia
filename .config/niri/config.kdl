@@ -156,3 +156,139 @@ cursor {
 // debug {
 //     render-drm-device "/dev/dri/renderD128"
 // }
+
+// --- Named workspaces (always exist, even when empty) ---
+// Actions can refer to workspaces by name (focus-workspace "chat"),
+// and window rules can open apps on them (open-on-workspace "chat").
+// workspace "chat" {
+//     open-on-output "DP-2"
+// }
+// Per-workspace layout overrides accept the layout{} options
+// (except empty-workspace-above-first and insert-hint):
+// workspace "aesthetic" {
+//     layout {
+//         gaps 32
+//     }
+// }
+
+// --- Recent-windows switcher (Alt+Tab) full defaults ---
+// recent-windows {
+//     // off
+//     debounce-ms 750
+//     open-delay-ms 150
+//     highlight {
+//         active-color "#999999ff"
+//         urgent-color "#ff9999ff"
+//         padding 30
+//         corner-radius 0
+//     }
+//     previews {
+//         max-height 480
+//         max-scale 0.5
+//     }
+//     binds {
+//         Alt+Tab { next-window; }
+//         Alt+Shift+Tab { previous-window; }
+//         Alt+grave { next-window filter="app-id"; }
+//         Alt+Shift+grave { previous-window filter="app-id"; }
+//         Mod+Tab { next-window; }
+//         Mod+Shift+Tab { previous-window; }
+//         Mod+grave { next-window filter="app-id"; }
+//         Mod+Shift+grave { previous-window filter="app-id"; }
+//     }
+// }
+// Warning: adding a recent-windows binds{} section (even empty)
+// removes ALL default switcher binds above. Noctalia's generated
+// noctalia.kdl currently sets only the highlight colors.
+
+// --- Input additions (distro input{} already catalogs touchpad/mouse) ---
+// Keyboard layout is fetched from systemd-localed when xkb{} is empty.
+// input {
+//     keyboard {
+//         xkb {
+//             layout "us"
+//             // variant "colemak_dh_ortho"
+//             // options "compose:ralt,ctrl:nocaps"
+//         }
+//         track-layout "global"    // "global" | "window"
+//         // repeat-delay 600       // niri defaults (see above)
+//         // repeat-rate 25
+//     }
+//     tablet {
+//         map-to-focused-output
+//         // map-to-output "eDP-1"
+//     }
+//     touch {
+//         // map-to-output "eDP-1"
+//     }
+// }
+
+// --- Layout additions not set by the distro config ---
+// layout {
+//     shadow {
+//         on
+//         softness 30
+//         spread 5
+//         offset x=0 y=5
+//         color "#00000070"
+//     }
+//     // Negative struts emulate inner-only gaps (distro already uses -4 top/bottom):
+//     // struts {
+//     //     left -16
+//     //     right -16
+//     // }
+//     background-color "#003300"
+//     fullscreen-backdrop-color "#000000ff"   // "transparent" allows see-through fullscreen
+//     // Gradients (border/focus-ring/tab-indicator/insert-hint):
+//     // focus-ring {
+//     //     active-gradient from="#80c8ff" to="#bbddff" angle=45
+//     // }
+// }
+
+// --- Animations (defaults shown; "off" or "slowdown <factor>" at top level) ---
+// animations {
+//     // off
+//     // slowdown 3.0
+//     workspace-switch { spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001 }
+//     window-open { duration-ms 150; curve "ease-out-expo" }
+//     window-close { duration-ms 150; curve "ease-out-quad" }
+//     horizontal-view-movement { spring damping-ratio=1.0 stiffness=800 epsilon=0.0001 }
+//     window-movement { spring damping-ratio=1.0 stiffness=800 epsilon=0.0001 }
+//     window-resize { spring damping-ratio=1.0 stiffness=800 epsilon=0.0001 }
+//     overview-open-close { spring damping-ratio=1.0 stiffness=800 epsilon=0.0001 }
+// }
+
+// --- Window/layer rule examples ---
+// window-rule {
+//     match app-id="firefox$" title="^Picture-in-Picture$"
+//     open-floating true
+//     default-floating-position x=32 y=32 relative-to="bottom-left"
+// }
+// window-rule {
+//     match is-active=false
+//     opacity 0.95
+// }
+// layer-rule {
+//     match namespace="^noctalia-"
+//     background-effect {
+//         blur false   // disable client-requested blur entirely
+//     }
+// }
+
+// --- Switch events (distro already maps lid-close to suspend-then-hibernate) ---
+// switch-events {
+//     lid-open { spawn "makoctl" "mode" "-a" "dnd"; }
+//     lid-close { spawn "noctalia" "msg" "session" "lock-and-suspend"; }
+// }
+
+// --- Binds syntax reminders (stock binds are not overridden; see above) ---
+// binds {
+//     Mod+T { spawn "alacritty"; }
+//     Mod+D { spawn-sh "grim -o $MAIN_OUTPUT ~/screenshot.png"; }
+//     Mod+T repeat=false { spawn "alacritty"; }
+//     Mod+T cooldown-ms=500 { spawn "alacritty"; }
+//     XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+//     Mod+Shift+S hotkey-overlay-title="Toggle Dark/Light" { spawn "some-script.sh"; }
+// }
+// Note: press{}/release{} binds are documented as a next-release
+// feature; do not use them on niri 26.04.
