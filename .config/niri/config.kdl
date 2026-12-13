@@ -64,6 +64,9 @@ input {
 // by focus-follows-mouse out of the recent list.)
 recent-windows {
     open-delay-ms 0
+    previews {
+        max-scale 0.65   // larger thumbnails than the 0.5 default for picking by sight
+    }
 }
 
 // With application-drawn decorations (prefer-no-csd false above),
@@ -103,6 +106,22 @@ cursor {
 // all other stock binds untouched — binds merge per chord across includes).
 binds {
     Mod+E repeat=false hotkey-overlay-title="Open Files: Luciole" { spawn "luciole"; }
+}
+
+// Overview thumbnails larger than the 0.5 default for mouse picking.
+overview {
+    zoom 0.65
+}
+
+// Window shadows for depth (floating windows read clearly against tiled ones).
+layout {
+    shadow {
+        on
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#00000070"
+    }
 }
 
 // ---------------------------------------------------------------------------
