@@ -79,11 +79,13 @@ Log out and back in so the session starts with this configuration.
 ```sh
 niri validate -c ~/.config/niri/config.kdl
 noctalia config validate ~/.config/noctalia/config.toml
+umbriel config validate                                # if Umbriel is installed
 luciole config validate ~/.config/luciole/config.toml   # if Luciole is installed
 ```
 
-Noctalia v5.7.0 prints one harmless warning for the stock config:
-`shell.screenshot.copy_on_close: unknown setting`.
+Or run `./validate.sh` from the clone to check every deployed
+config in one pass (missing optional components are skipped).
+All should pass with no warnings.
 
 ## Updating and uninstalling
 
