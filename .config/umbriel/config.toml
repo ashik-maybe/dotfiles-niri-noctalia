@@ -590,3 +590,346 @@ action = "overview-open"
 # [[layer_rule]]
 # match.namespace = "^noctalia-notification$"
 # block_capture = true
+
+# ==============================================================================
+# Commented option catalog (inactive).
+# Generated from the installed Umbriel 1.0.0 binary schema
+# (`umbriel config schema --json` on the VM): every key not named
+# anywhere above, grouped by parent table, at its built-in default
+# where the binary provides one. Uncomment inside the matching
+# section to apply; re-validate with `umbriel config validate`.
+# Rolling docs may differ — the installed schema wins.
+# [animation]
+# beziers  # map
+# [animation.overview]
+# workspace_curve  # string (format curve)
+# [animation]
+# springs  # map
+# [animation.springs.<name>]
+# damping  # float (min 0.01, max 5.0)
+# stiffness  # float (min 1.0, max 10000.0)
+# [animation]
+# windows_drag  # table
+# [animation.windows_drag]
+# coupling = 100.0
+# damping = 6.5
+# max_displacement_px = 200.0
+# physics = false
+# pointer_response = 2.0
+# settle_after_pause_s = 0.25
+# stiffness = 36.0
+# [animation]
+# windows_in  # table
+# windows_move  # table
+# windows_out  # table
+# windows_resize  # table
+# [appearance.blur]
+# contrast = 0.9
+# noise = 0.02
+# optimized = true
+# passes = 2
+# saturation = 1.1
+# [appearance]
+# drag_opacity = 0.75
+# opaque_fullscreen = true
+# outer_border_width = 0
+# prefer_no_csd = true
+# [appearance.shadow]
+# offset_x = 2
+# offset_y = 2
+# softness = 10
+# [appearance.tab_bar]
+# padding = 8
+# tab_gap = 2
+# title_format = "{title}"
+# [colors]
+# accent_primary = "#7aa3ffff"
+# accent_secondary = "#f5c96bff"
+# [colors.border]
+# outer = "#1a1a1fff"
+# [colors]
+# error = "#ff6b6bff"
+# insert_hint = "#7fc8ff80"
+# [colors.overview]
+# background_tint = "#10101430"
+# badge = "#7aa3ffff"
+# workspace_background = "#00000044"
+# [colors.tab_bar]
+# active_text = "#141419ff"
+# active_unfocused = "#292933ff"
+# active_unfocused_text = "#e8e8eaff"
+# text = "#8a8a92ff"
+# urgent = "#ff6b6bff"
+# urgent_text = "#141419ff"
+# [colors]
+# text_muted = "#8a8a92ff"
+# text_primary = "#e8e8eaff"
+# [colors.title_bar]
+# background_unfocused = "#1a1a1fff"
+# text = "#e8e8eaff"
+# text_unfocused = "#8a8a92ff"
+# [colors]
+# warning = "#f5c96bff"
+# (top-level keys)
+# drm  # table
+# [drm]
+# ignored_devices  # string_array (format path)
+# ignored_pci_addresses  # string_array (format pci_address)
+# [effects]
+# max_fps = 0
+# [effects.preset.<name>]
+# animated  # bool
+# light  # table
+# [effects.preset.<name>.light]
+# intensity  # float (min 0.0, max 4.0)
+# threshold  # float (min 0.0, max 1.0)
+# [effects.preset.<name>]
+# overlay  # string (format effect)
+# padding  # int (min 0, max 1024)
+# speed  # float (min 0.0, max 10.0)
+# (top-level keys)
+# environment  # table
+# [general]
+# focus_on_activate = false
+# honor_restored_maximize = false
+# mod_key  # enum
+# show_cheatsheet = true
+# [hot_corners]
+# bottom_left  # table
+# top_right  # table
+# [input]
+# client_window_drag = true
+# [input.cursor]
+# follows_focus = false
+# hardware_cursor = true
+# hide_on_touch = true
+# hide_timeout_ms = 0
+# hide_when_typing = false
+# warp_on_open = false
+# [input.device[]]
+# accel_profile  # string (format accel_profile)
+# click_method  # enum
+# disable_while_typing  # bool
+# drag_lock  # enum
+# left_handed  # bool
+# model  # string
+# natural_scroll  # bool
+# options  # string
+# repeat_delay  # int (min 0, max 10000)
+# repeat_rate  # int (min 0, max 1000)
+# scroll_button  # enum
+# scroll_button_lock  # bool
+# scroll_method  # enum
+# sensitivity  # float (min -1.0, max 1.0)
+# tap  # bool
+# tap_and_drag  # bool
+# tap_button_map  # enum
+# variant  # string
+# [input]
+# drag_edge_scroll  # table
+# [input.drag_edge_scroll]
+# max_speed = 1500.0
+# trigger_zone = 30
+# [input.focus]
+# follows_mouse_max_scroll  # float (min 0.0, max 100.0)
+# [input.keyboard]
+# model = ""
+# options = ""
+# repeat_delay = 600
+# repeat_rate = 25
+# track_layout = "global"
+# variant = ""
+# [input]
+# middle_click_paste = true
+# mod_right_double_click = "none"
+# mouse  # table
+# [input.mouse]
+# accel_profile  # string (format accel_profile)
+# left_handed  # bool
+# natural_scroll  # bool
+# scroll_button  # enum
+# scroll_button_lock  # bool
+# scroll_factor  # float_or_table (min 0.1, max 10.0)
+# [input.mouse.scroll_factor]
+# horizontal  # float (min 0.1, max 10.0)
+# vertical  # float (min 0.1, max 10.0)
+# [input.mouse]
+# sensitivity = 0.0
+# [input]
+# tablet  # table
+# [input.tablet]
+# calibration_matrix  # float_array
+# left_handed = false
+# map_to_focused_output = false
+# map_to_focused_window = false
+# [input.touchpad]
+# accel_profile  # string (format accel_profile)
+# click_method  # enum
+# disable_on_external_mouse  # bool
+# disable_while_typing  # bool
+# drag_lock  # enum
+# [input.touchpad.gestures]
+# three_finger  # table
+# [input.touchpad]
+# left_handed  # bool
+# natural_scroll  # bool
+# scroll_factor  # float_or_table (min 0.1, max 10.0)
+# [input.touchpad.scroll_factor]
+# horizontal  # float (min 0.1, max 10.0)
+# vertical  # float (min 0.1, max 10.0)
+# [input.touchpad]
+# scroll_method  # enum
+# sensitivity  # float (min -1.0, max 1.0)
+# tap = true
+# tap_and_drag  # bool
+# tap_button_map  # enum
+# [input]
+# window_drag_toggle = "none"
+# [keybinds.<name>]
+# cooldown_ms = 0
+# release  # string (format action)
+# submap = ""
+# [layer_rule[].match]
+# at_startup  # bool
+# layer  # enum
+# [layout.dwindle]
+# new_toward_cursor = false
+# preserve_split = false
+# [layout.master]
+# default_width_fraction = 0.55
+# new_becomes_master = false
+# new_on_top = true
+# [layout]
+# new_exits_fullscreen  # enum_or_array
+# [layout.scrolling]
+# center_focused = "never"
+# center_underfull_strip = true
+# scroll_step = 60
+# [layout.stacking.drop_zone_actions]
+# bottom_left  # enum
+# top_right  # enum
+# [layout.tabs]
+# scroll_switches_tabs = true
+# wrap_focus = true
+# [output.<name>]
+# bit_depth = 8
+# cyclic_workspaces = false
+# direct_scanout = true
+# focus_at_startup = false
+# min_workspaces = 1
+# screen_cast_effect  # string (format effect)
+# screen_effect  # string (format effect)
+# sdr_white = 203.0
+# tearing = false
+# transform  # enum
+# workspace_axis = "vertical"
+# [overview]
+# background_blur = true
+# scroll_factor_horizontal = 1.0
+# scroll_factor_vertical = 1.0
+# shortcut_keys = "1234567890"
+# workspace_wallpaper = true
+# [scratchpad[].layout.dwindle]
+# new_toward_cursor  # bool
+# preserve_split  # bool
+# [scratchpad[].layout.master]
+# default_width_fraction  # float (min 0.1, max 0.9)
+# new_becomes_master  # bool
+# new_on_top  # bool
+# [scratchpad[].layout]
+# new_exits_fullscreen  # enum_or_array
+# [scratchpad[].layout.scrolling]
+# center_focused  # enum
+# center_underfull_strip  # bool
+# [scratchpad[].layout.stacking.drop_zone_actions]
+# bottom_left  # enum
+# top_right  # enum
+# [scratchpad[].layout.tabs]
+# scroll_switches_tabs  # bool
+# wrap_focus  # bool
+# (top-level keys)
+# security_context_rule  # array_of_tables
+# [security_context_rule[]]
+# allow_globals  # string_array
+# [security_context_rule[].match]
+# sandbox_engine  # string_or_string_array (format regex)
+# [window_rule[]]
+# border_color_outer  # color
+# border_effect  # string (format effect)
+# default_column_display  # enum
+# default_floating_size  # table
+# default_fullscreen  # bool
+# default_maximize_to_edges  # bool
+# default_output  # string
+# default_scrolling_column  # string
+# default_scrolling_column_order  # int (min -2147483648, max 2147483647)
+# default_scrolling_extent_px  # int (min 1, max 100000)
+# default_workspace  # int_or_string (min 1, max 64)
+# focus_on_activate  # bool
+# [window_rule[].match]
+# at_startup  # bool
+# content_type  # enum
+# is_alone  # bool
+# is_floating  # bool
+# is_fullscreen  # bool
+# is_maximized  # bool
+# is_only_window  # bool
+# is_pinned  # bool
+# xdg_tag  # string_or_string_array (format regex)
+# [window_rule[]]
+# outer_border_width  # int (min 0, max 100)
+# tearing  # bool
+# title_bar_background  # color
+# title_bar_background_unfocused  # color
+# title_bar_button_background  # bool
+# title_bar_button_corner_radius  # int (min -1, max 100)
+# title_bar_button_gap  # int (min 0, max 100)
+# title_bar_button_glyph  # enum
+# title_bar_button_glyph_size  # int (min -1, max 128)
+# title_bar_button_glyph_stroke  # float (min -1.0, max 16.0)
+# title_bar_button_padding  # int (min -1, max 100)
+# title_bar_button_position  # enum
+# title_bar_button_size  # int (min -1, max 128)
+# title_bar_buttons  # string_array
+# title_bar_close  # color
+# title_bar_close_glyph  # color
+# title_bar_close_glyph_hover  # color
+# title_bar_font  # string
+# title_bar_height  # int (min 16, max 128)
+# title_bar_maximize  # color
+# title_bar_maximize_glyph  # color
+# title_bar_maximize_glyph_hover  # color
+# title_bar_minimize  # color
+# title_bar_minimize_glyph  # color
+# title_bar_minimize_glyph_hover  # color
+# title_bar_text  # color
+# title_bar_text_unfocused  # color
+# title_bar_title_align  # enum
+# window_effect  # string (format effect)
+# [workspace[]]
+# home_output  # string
+# index  # int (min 1, max 64)
+# [workspace[].layout.dwindle]
+# new_toward_cursor  # bool
+# preserve_split  # bool
+# [workspace[].layout.master]
+# default_width_fraction  # float (min 0.1, max 0.9)
+# new_becomes_master  # bool
+# new_on_top  # bool
+# [workspace[].layout]
+# new_exits_fullscreen  # enum_or_array
+# [workspace[].layout.scrolling]
+# center_focused  # enum
+# center_underfull_strip  # bool
+# [workspace[].layout.stacking.drop_zone_actions]
+# bottom_left  # enum
+# top_right  # enum
+# [workspace[].layout.tabs]
+# scroll_switches_tabs  # bool
+# wrap_focus  # bool
+# [workspace[]]
+# persistent  # bool
+# [workspaces]
+# back_and_forth = false
+# cross_output_switch = "focus"
+# empty_above = false
