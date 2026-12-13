@@ -268,12 +268,12 @@ hide_when_typing = true
 # so every scratchpad action below names its pad).
 [[scratchpad]]
 name = "terminal"
-spawn_when_empty = "alacritty"
+spawn_when_empty = "${TERMINAL:-alacritty}" # agnostic: $TERMINAL wins, distro terminal fallback
 hide_when_empty = true
 
 [[scratchpad]]
 name = "monitor"
-spawn_when_empty = "alacritty -e btop"
+spawn_when_empty = "case ${TERMINAL:-alacritty} in *gnome-terminal*) ${TERMINAL:-alacritty} -- btop;; *) ${TERMINAL:-alacritty} -e btop;; esac" # agnostic exec flag
 hide_when_empty = true
 
 # Files pad stays up over workspaces (sticky, non-modal).
@@ -287,7 +287,7 @@ modal = false
 [keybinds]
 
 # Applications and session
-"Mod+Return" = { action = "spawn alacritty", repeat = false } # local: distro terminal (packaged stock kitty is not installed here)
+"Mod+Return" = { action = "spawn ${TERMINAL:-alacritty}", repeat = false } # agnostic: $TERMINAL wins, distro terminal fallback
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
