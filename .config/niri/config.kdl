@@ -106,9 +106,21 @@ cursor {
 // documented niri options that the Ultramarine distro config does not
 // mention, so tweaks can be made by uncommenting a block in place
 // (after the includes above, where it overrides the distro value).
-// Sources: https://niri-wm.github.io/niri/Configuration%3A-Gestures.html
-//          https://niri-wm.github.io/niri/Configuration%3A-Miscellaneous.html
-//          https://niri-wm.github.io/niri/Getting-Started.html
+// Sources (per-section docs, accessed 2026-12-13):
+//   https://niri-wm.github.io/niri/Configuration%3A-Input.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Outputs.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Key-Bindings.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Switch-Events.html ("Switch Events")
+//   https://niri-wm.github.io/niri/Configuration%3A-Layout.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Miscellaneous.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Window-Rules.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Layer-Rules.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Animations.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Gestures.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Recent-Windows.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Debug-Options.html
+//   https://niri-wm.github.io/niri/Configuration%3A-Include.html
+//   Usage/wiki pointers: https://github.com/niri-wm/niri/wiki
 // ---------------------------------------------------------------------------
 
 // Touchpad/mouse gestures tuning (values shown are the defaults).
@@ -135,19 +147,75 @@ cursor {
 //     }
 // }
 
-// Layout additions not present in the distro config.
+// Layout additions not present in the distro config (values shown are
+// upstream defaults/examples; distro effective values are in the header above).
 // layout {
+//     gaps 16
+//     center-focused-column "never"   // "never" | "always" | "on-overflow"
 //     always-center-single-column
+//     empty-workspace-above-first
 //     default-column-display "tabbed"
+//     preset-column-widths {
+//         proportion 0.33333
+//         proportion 0.5
+//         proportion 0.66667
+//         fixed 1280
+//     }
+//     default-column-width { proportion 0.5; }
+//     preset-window-heights {
+//         proportion 0.33333
+//         proportion 0.5
+//         proportion 0.66667
+//     }
+//     focus-ring {
+//         // off
+//         on
+//         width 4
+//         active-color "#7fc8ff"
+//         inactive-color "#505050"
+//         urgent-color "#9b0000"
+//         // active-gradient from="#80c8ff" to="#bbddff" angle=45
+//         // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+//     }
+//     border {
+//         // off
+//         on
+//         width 4
+//         active-color "#ffc87f"
+//         inactive-color "#505050"
+//         urgent-color "#9b0000"
+//         // active-gradient from="#ffbb66" to="#ffc880" angle=45 relative-to="workspace-view"
+//     }
 //     tab-indicator {
+//         // off
+//         on
 //         hide-when-single-tab
+//         place-within-column
+//         gap 5
+//         width 4
+//         length total-proportion=1.0
+//         position "right"            // "top" also common
+//         gaps-between-tabs 2
+//         corner-radius 8
+//         active-color "red"
+//         inactive-color "gray"
+//         urgent-color "blue"
+//         // active-gradient from="#80c8ff" to="#bbddff" angle=45
+//     }
+//     insert-hint {
+//         // off
+//         on
+//         color "#ffc87f80"
+//         // gradient from="#ffbb6680" to="#ffc88080" angle=45 relative-to="workspace-view"
 //     }
 //     shadow {
 //         on
 //         softness 30
 //         spread 5
 //         offset x=0 y=5
+//         draw-behind-window true
 //         color "#00000070"
+//         // inactive-color "#00000054"
 //     }
 //     // Negative struts emulate inner-only gaps (distro already uses -4 top/bottom):
 //     // struts {
@@ -156,12 +224,35 @@ cursor {
 //     // }
 //     background-color "#003300"
 //     fullscreen-backdrop-color "#000000ff"   // "transparent" allows see-through fullscreen
-//     // Gradients (border/focus-ring/tab-indicator/insert-hint):
-//     // focus-ring {
-//     //     active-gradient from="#80c8ff" to="#bbddff" angle=45
-//     // }
 // }
 
+
+// --- Outputs (per-connector; "<connector>" is a placeholder — list yours with `niri msg outputs`) ---
+// output "<connector>" {
+//     // off
+//     mode "1920x1080@120.030"        // exact refresh from niri msg outputs; omit = automatic
+//     // mode custom=true "2560x1440@143.912"  // since 25.11; unsupported by monitor — can damage display
+//     // modeline 173.00 1920 2048 2248 2576 1080 1083 1088 1120 "-hsync" "+vsync"  // since 25.11; overrides mode
+//     scale 2.0                      // fractional ok; unset = guessed from physical size
+//     transform "90"                 // normal|90|180|270|flipped[-90|-180|-270]
+//     position x=1280 y=0            // logical px after scale; unset/overlap = automatic placement
+//     variable-refresh-rate          // VRR; add on-demand=true for window-rule-only VRR
+//     // drm-lease
+//     focus-at-startup
+//     // background-color "#003300"    // deprecated since 25.11 — use layout background-color instead
+//     backdrop-color "#001100"       // visible between workspaces / in the overview
+//     // max-bpc 8
+//     hot-corners {
+//         // off
+//         top-left
+//         // top-right
+//         // bottom-left
+//         // bottom-right
+//     }
+//     layout {
+//         // ...same options as layout{} above, scoped to this output...
+//     }
+// }
 
 // Background blur (niri 26.04+). Values shown are the defaults.
 // blur {
@@ -183,6 +274,22 @@ cursor {
 // }
 
 
+// Startup spawns (distro already spawns Noctalia; systemd sessions also
+// honour xdg autostart, which may be more convenient).
+// spawn-at-startup "waybar"
+// spawn-at-startup "alacritty"
+// spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
+
+// Screenshot output path (distro sets null — Noctalia handles screenshots).
+// screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// Cursor (hide-when-typing is ACTIVE above; rest shown at defaults).
+// cursor {
+//     xcursor-theme "breeze_cursors"
+//     xcursor-size 48
+//     // hide-after-inactive-ms 1000
+// }
+
 // Environment for programs spawned by niri (ELECTRON_OZONE_PLATFORM_HINT
 // is already set by Ultramarine's ultramarine.kdl).
 // environment {
@@ -201,12 +308,43 @@ cursor {
 //     disable-primary
 // }
 
-// Debug: force a specific render device (black-screen troubleshooting
-// on some hardware; see Getting Started). honor-xdg-activation is
-// already enabled by Ultramarine.
-// debug {
-//     render-drm-device "/dev/dri/renderD128"
+// Hotkey overlay customization (distro sets skip-at-startup).
+// hotkey-overlay {
+//     skip-at-startup
+//     hide-not-bound
 // }
+
+// Config parse-failure notification (since 25.08).
+// config-notification {
+//     disable-failed
+// }
+
+// --- Debug options (each flag is its own one-line debug{} snippet) ---
+// honor-xdg-activation-with-invalid-serial is already enabled by Ultramarine.
+// debug { render-drm-device "/dev/dri/renderD128" }   // force render device (black-screen troubleshooting)
+// debug { ignore-drm-device "/dev/dri/card1" }
+// debug { preview-render "screencast" }   // or "screen-capture": preview block-out-from rendering
+// debug { disable-cursor-plane }                      // VRR cursor workaround (see Outputs docs)
+// debug { disable-direct-scanout }
+// debug { enable-overlay-planes }
+// debug { restrict-primary-scanout-to-matching-format }
+// debug { force-disable-connectors-on-resume }
+// debug { disable-10bit-output }
+// debug { skip-cursor-only-updates-during-vrr }
+// debug { force-pipewire-invalid-modifier }
+// debug { disable-pipewire-dmabuf }
+// debug { dbus-interfaces-in-non-session-instances }
+// debug { wait-for-frame-completion-before-queueing }
+// debug { emulate-zero-presentation-time }
+// debug { disable-resize-throttling }
+// debug { disable-transactions }
+// debug { keep-laptop-panel-on-when-lid-is-closed }
+// debug { disable-monitor-names }
+// debug { strict-new-window-focus-policy }
+// debug { honor-xdg-activation-with-invalid-serial }  // already on via distro
+// debug { deactivate-unfocused-windows }
+// Debug binds (examples): toggle-debug-tint, debug-toggle-opaque-regions,
+// debug-toggle-damage, nested-show-host-cursor (nested winit only).
 
 // --- Named workspaces (always exist, even when empty) ---
 // Actions can refer to workspaces by name (focus-workspace "chat"),
@@ -263,16 +401,47 @@ cursor {
 //             // options "compose:ralt,ctrl:nocaps"
 //         }
 //         track-layout "global"    // "global" | "window"
+//         // numlock
 //         // repeat-delay 600       // niri defaults (see above)
 //         // repeat-rate 25
 //     }
 //     tablet {
 //         map-to-focused-output
-//         // map-to-output "eDP-1"
+//         // map-to-output "<connector>"
+//         // map-to-focused-window
+//         // left-handed
+//         // calibration-matrix 1.0 0.0 0.0 0.0 1.0 0.0
+//     }
+//     trackpoint {
+//         // off
+//         // natural-scroll
+//         // accel-speed 0.2
+//         // accel-profile "flat"     // "flat" | "adaptive"
+//         // scroll-method "on-button-down"
+//         // scroll-button 273
+//         // scroll-button-lock
+//         // left-handed
+//         // middle-emulation
+//     }
+//     trackball {
+//         // off
+//         // natural-scroll
+//         // accel-speed 0.2
+//         // accel-profile "flat"
+//         // scroll-method "on-button-down"
+//         // scroll-button 273
+//         // scroll-button-lock
+//         // left-handed
+//         // middle-emulation
 //     }
 //     touch {
-//         // map-to-output "eDP-1"
+//         // map-to-output "<connector>"
+//         // calibration-matrix 1.0 0.0 0.0 0.0 1.0 0.0
 //     }
+//     // disable-power-key-handling   // don't let niri sleep on power button; handle in logind.conf
+//     // workspace-auto-back-and-forth  // re-selecting current workspace by index returns to previous
+//     // mod-key "Super"             // Mod for binds (default Super on TTY, Alt nested)
+//     // mod-key-nested "Alt"
 // }
 
 
@@ -289,20 +458,72 @@ cursor {
 //     overview-open-close { spring damping-ratio=1.0 stiffness=800 epsilon=0.0001 }
 // }
 
-// --- Window/layer rule examples ---
+// --- Window/layer rule properties (upstream examples, commented) ---
+// Match properties: title, app-id, is-active, is-focused, is-active-in-column,
+// is-floating, is-window-cast-target, is-urgent, at-startup (layer: namespace, layer).
+// Opening properties (once): default-column-width/height, open-on-output/workspace,
+// open-maximized[-to-edges], open-fullscreen, open-floating, open-focused.
+// Continuous properties: block-out-from, on-xdg-activate, grab-mouse-when-focused,
+// opacity, variable-refresh-rate, default-column-display, default-floating-position,
+// scroll-factor, pinch-sensitivity, draw-border-with-background, focus-ring{}, border{},
+// shadow{}, tab-indicator{}, geometry-corner-radius, clip-to-geometry, tiled-state,
+// baba-is-float, offscreen-fps, background-effect{}, popups{}, min/max-width/height.
+// // Set open-maximized to true for all windows.
 // window-rule {
-//     match app-id="firefox$" title="^Picture-in-Picture$"
-//     open-floating true
-//     default-floating-position x=32 y=32 relative-to="bottom-left"
+//     open-maximized true
 // }
+
+// // Then, for Alacritty, set open-maximized back to false.
 // window-rule {
-//     match is-active=false
-//     opacity 0.95
+//     match app-id="Alacritty"
+//     open-maximized false
 // }
+
+// Layer rules use the continuous subset (namespace/layer/at-startup matches):
 // layer-rule {
-//     match namespace="^noctalia-"
+//     match namespace="waybar"
+//     match at-startup=true
+//     match layer="top"
+
+//     // Properties that apply continuously.
+//     opacity 0.5
+//     block-out-from "screencast"
+//     // block-out-from "screen-capture"
+//     // block-out-from "screen-capture" kind="hide"
+
+//     shadow {
+//         on
+//         // off
+//         softness 40
+//         spread 5
+//         offset x=0 y=5
+//         draw-behind-window true
+//         color "#00000064"
+//         // inactive-color "#00000064"
+//     }
+
+//     geometry-corner-radius 12
+//     place-within-backdrop true
+//     focus-on-type-in-overview true
+//     baba-is-float true
+
 //     background-effect {
-//         blur false   // disable client-requested blur entirely
+//         xray true
+//         blur true
+//         noise 0.05
+//         saturation 3
+//     }
+
+//     popups {
+//         opacity 0.5
+//         geometry-corner-radius 6
+
+//         background-effect {
+//             xray true
+//             blur true
+//             noise 0.05
+//             saturation 3
+//         }
 //     }
 // }
 
@@ -323,3 +544,31 @@ cursor {
 // }
 // Note: press{}/release{} binds are documented as a next-release
 // feature; do not use them on niri 26.04.
+
+// --- Bind actions used by the distro binds (grouped by prefix) ---
+// Focus: focus-column-first/-last/-left/-right, focus-monitor-up/-down/-left/-right,
+// focus-window-up/-down, focus-window-or-workspace-up/-down, focus-workspace,
+// focus-workspace-up/-down/-previous, switch-focus-between-floating-and-tiling.
+// Move/consume: consume-or-expel-window-left/-right, consume-window-into-column,
+// expel-window-from-column, move-column-left/-right/-to-first/-to-last,
+// move-column-to-monitor-up/-down/-left/-right, move-column-to-workspace[-down/-up],
+// move-window-down/-up, move-window-down-or-to-workspace-down,
+// move-window-up-or-to-workspace-up, move-window-to-monitor-left,
+// move-window-to-workspace[-down/-up], move-workspace-down/-up,
+// move-workspace-to-monitor-left.
+// Layout/size: center-column, center-visible-columns, maximize-column,
+// maximize-window-to-edges, fullscreen-window, expand-column-to-available-width,
+// proportion, reset-window-height, set-column-width, set-window-height,
+// switch-preset-column-width[-back], switch-preset-window-height,
+// toggle-column-tabbed-display.
+// Session/system: close-window, quit, power-off-monitors, show-hotkey-overlay,
+// spawn, spawn-sh, switch-layout, toggle-keyboard-shortcuts-inhibit,
+// toggle-overview, toggle-window-floating.
+// Scroll bindings (docs example shape):
+// binds {
+//     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+//     Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+//     Mod+WheelScrollRight { focus-column-right; }
+//     Mod+WheelScrollLeft { focus-column-left; }
+// }
+// Mouse bindings need a modifier, e.g. Mod+MouseLeft / Mod+MouseMiddle / Mod+MouseRight.
