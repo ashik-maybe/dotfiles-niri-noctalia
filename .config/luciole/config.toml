@@ -162,3 +162,28 @@ time_format = "12h"
 # from colors.toml. Text follows GNOME font-name or gtk-font-name in
 # ~/.config/gtk-3.0/settings.ini (then gtk-4.0), else sans-serif 14px.
 # Custom context-menu actions are scripts in ~/.local/share/luciole/scripts/.
+#
+# Full command defaults (assign via [browser.keybinds] above):
+# File Browser: back=Alt+Left, forward=Alt+Right, up=Alt+Up,
+# home_folder=Alt+Home, refresh=F5, edit_location=Ctrl+L,
+# search=Ctrl+F/Ctrl+K, view_grid=Ctrl+1, view_list=Ctrl+2,
+# view_miller=Ctrl+3, toggle_hidden=Ctrl+H, toggle_sidebar=F9,
+# toggle_preview=F8, quick_preview=space, open=Return/Alt+Down,
+# administrator_access=Alt+Shift+Return, open_in_new_tab=Ctrl+Return,
+# open_in_new_tab_background=Ctrl+Shift+Return,
+# open_in_other_pane=Ctrl+Alt+Return, open_in_new_window=Shift+Return,
+# toggle_selection=Ctrl+space, rename=F2, create_folder=Ctrl+Shift+N,
+# create_file=Ctrl+Alt+N, cut=Ctrl+X, copy=Ctrl+C, paste=Ctrl+V,
+# copy_target_path=Ctrl+Alt+C, copy_target_uri=Ctrl+Alt+U, trash=Delete,
+# delete_permanently=Shift+Delete, properties=Alt+Return, terminal=F4,
+# parent_folder=BackSpace, context_menu=Menu/Shift+F10,
+# select_all=Ctrl+A, invert_selection=Ctrl+Shift+I,
+# select_pattern=Ctrl+S, clear_selection=Escape, undo=Ctrl+Z,
+# redo=Ctrl+Shift+Z, settings=Ctrl+,, keyboard_shortcuts=F1,
+# zoom_in=Ctrl+equal/plus, zoom_out=Ctrl+minus, zoom_reset=Ctrl+0.
+# Tabs/Windows: new_tab=Ctrl+T, close_tab=Ctrl+W,
+# duplicate_tab=Ctrl+Shift+D, reopen_tab=Ctrl+Shift+T,
+# next_tab=Ctrl+Tab/Ctrl+Page_Down, previous_tab=Ctrl+Shift+Tab,
+# split_view=F3, switch_area=F6, close_pane=Ctrl+Alt+W,
+# new_window=Ctrl+N, close_window=Ctrl+Shift+W, fullscreen=F11,
+# quit=Ctrl+Q, select_tab_1..8=Alt+1..8, select_tab_9=Alt+9 (last tab).
