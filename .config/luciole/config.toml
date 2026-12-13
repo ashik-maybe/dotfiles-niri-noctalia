@@ -187,3 +187,10 @@ time_format = "12h"
 # split_view=F3, switch_area=F6, close_pane=Ctrl+Alt+W,
 # new_window=Ctrl+N, close_window=Ctrl+Shift+W, fullscreen=F11,
 # quit=Ctrl+Q, select_tab_1..8=Alt+1..8, select_tab_9=Alt+9 (last tab).
+
+# Dialogs/lists command defaults (added 2026-12-14 from the keybinds
+# reference's "Dialogs and lists" scope; assign via [browser.keybinds]):
+# validate=Return/space, cancel=Escape, focus_next=Tab,
+# focus_previous=Shift+Tab, move_left=Left, move_right=Right,
+# move_up=Up, move_down=Down, move_first=Home, move_last=End,
+# move_page_up=Page_Up, move_page_down=Page_Down.
