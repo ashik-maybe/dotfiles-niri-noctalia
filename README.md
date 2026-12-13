@@ -31,7 +31,9 @@ shell:     Noctalia (shared by both compositor sessions)
 | `.config/niri/config.kdl` | Niri overrides on top of Ultramarine's distro config |
 | `.config/umbriel/config.toml` | Umbriel packaged stock config + local choices, commented catalog |
 | `.config/noctalia/config.toml` | Shell, bar, theme, wallpaper, widgets, templates |
+| `.config/noctalia/hooks/battery-threshold.sh` | Battery-low warning hook (`[hooks]`) |
 | `.config/luciole/config.toml` | File manager preferences (recent-files history off) |
+| `.local/share/luciole/scripts/` | Right-click context scripts for Luciole |
 
 Notes:
 
@@ -50,11 +52,17 @@ Notes:
 
 Current local choices, briefly: app-drawn window decorations on
 niri (`prefer-no-csd false`, borders drawn around windows) and on
-Umbriel (`prefer_no_csd=false` + Umbriel title bars as fallback);
+Umbriel (`prefer_no_csd=false`, Umbriel title bar off, tab bar only
+on multi-tab columns, reveal/squash/pulse effects on);
 focus-follows-pointer on both; GNOME-matched touchpad feel on niri,
 native Umbriel gestures/edge-resize on Umbriel; Noctalia builtin
-dark palette, activity tracking off, offline mode, 12-hour clocks;
-Firefox Picture-in-Picture floats bottom-right without stealing focus.
+dark palette, activity tracking off, offline mode, 12-hour clocks
+with `d/m/y` dates, battery-low warning hook and media pause on
+lock, privacy indicator and `/ssh` launcher entry; niri's
+recent-windows switcher opens instantly; Firefox Picture-in-Picture
+floats bottom-right without stealing focus. Luciole gets 18
+right-click context scripts (renames, archives, checksums + verify,
+image/PDF helpers, size report); its native Open Terminal is `F4`.
 
 <details>
 <summary><strong>Guide for new users</strong> — what this setup is, how to move around, and how to tweak safely</summary>
@@ -66,7 +74,8 @@ Two compositor sessions (pick at login) sharing one shell:
 - **Niri** — scrolling tiling: windows sit side-by-side in columns
   that slide horizontally; workspaces stack vertically.
 - **Umbriel** — alternative compositor with four layouts
-  (scrolling by default) and its own title bars.
+  (scrolling by default); apps draw their own decorations (Umbriel
+  title bar off).
 - **Noctalia** — bottom bar, launcher, control center,
   notifications, lock screen, wallpaper and theming for both.
 - **Luciole** — optional file manager (see Installation).
@@ -84,7 +93,7 @@ corner for the overview, then click where you want to go.
 - **Windows:** click to focus (focus also follows the pointer),
   drag with `Mod` + left button to move, `Mod` + right button to
   resize; double-click a window edge resets its width/height.
-  Close buttons live on each window's titlebar.
+  Close buttons are drawn by the apps themselves.
 - **Floating:** `Mod+V` toggles floating; `Mod+R` cycles widths;
   `Mod+F` maximizes the column, `Mod+Shift+F` fullscreen.
 - Full default shortcut list: [Ultramarine wiki](https://wiki.ultramarine-linux.org/en/usage/niri/).
@@ -98,7 +107,7 @@ corner for the overview, then click where you want to go.
 | 4-finger swipe ↑↓ | overview | overview / spread overview |
 | 4-finger swipe ←→ | — (system) | overview / spread overview |
 | Top-left corner dwell | overview | overview |
-| Drag window | `Mod` + left-drag (right-click mid-drag toggles floating) | `Mod` + drag, or drag the title bar |
+| Drag window | `Mod` + left-drag (right-click mid-drag toggles floating) | `Mod` + drag, or drag the app's headerbar |
 | Resize | `Mod` + right-drag, double-click edges | drag edges/corners, incl. tiled edges without a modifier |
 | Scroll wheel + `Mod` | switch workspaces / columns | switch workspaces / columns |
 
