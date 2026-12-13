@@ -245,6 +245,11 @@ numlock_toggle = true
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"Mod+Ctrl+Equal" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"Mod+Ctrl+Minus" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"Mod+Ctrl+M" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"Mod+Alt+Equal" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"Mod+Alt+Minus" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # Focus and movement
 "Mod+Left" = "window-focus-left"
@@ -292,8 +297,6 @@ numlock_toggle = true
 "Mod+Shift+Minus" = "window-modify-secondary-extent -0.02"
 "Mod+Shift+Equal" = "window-modify-secondary-extent +0.02"
 "Mod+Ctrl+Shift+R" = "window-cycle-secondary-extent"
-"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
-"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
 "Mod+Comma" = "window-consume-from-left"
 "Mod+Period" = "window-consume-from-right"
 "Mod+BracketLeft" = "window-consume-or-expel-left"
