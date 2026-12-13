@@ -118,6 +118,11 @@ per machine.
 
 ## Notes
 
+- **Session restore disabled.** Ultramarine's `nirinit` session
+  manager is masked by the tracked symlink
+  `.config/systemd/user/nirinit.service -> /dev/null`, so logins
+  start clean instead of reopening the previous session's windows.
+
 - **Ultramarine-specific.** The Niri config includes
   `/etc/niri/config.kdl` and `/usr/share/ultramarine-niri/*.kdl`, and
   wallpaper paths point into `/usr/share/backgrounds/ultramarine-linux/`.
