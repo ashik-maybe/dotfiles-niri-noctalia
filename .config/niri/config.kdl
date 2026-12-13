@@ -73,6 +73,16 @@ window-rule {
     draw-border-with-background false
 }
 
+// Noctalia surfaces publish blur regions; with xray at its default
+// (true) the blur samples the wallpaper, showing coloured corner
+// artifacts on bright wallpapers. Restrict blur to each surface.
+layer-rule {
+    match namespace="^noctalia-"
+    background-effect {
+        xray false
+    }
+}
+
 // Firefox Picture-in-Picture: float small at the bottom-right
 // (above the bar) instead of opening tiled mid-layout.
 window-rule {
