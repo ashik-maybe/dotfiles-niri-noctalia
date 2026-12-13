@@ -42,6 +42,12 @@ jobs:
           niri validate -c ~/.config/niri/config.kdl 2>&1 | tee /tmp/niri.log
           grep -viE "optional include not found" /tmp/niri.log | grep -qi error && exit 1 || true
 
+      - name: Fetch plugin sources (for widget validation)
+        run: |
+          mkdir -p ~/.local/state/noctalia/plugins/sources/official ~/.local/state/noctalia/plugins/sources/community
+          git clone -q --depth 1 https://github.com/noctalia-dev/official-plugins ~/.local/state/noctalia/plugins/sources/official/repo
+          git clone -q --depth 1 https://github.com/noctalia-dev/community-plugins ~/.local/state/noctalia/plugins/sources/community/repo
+
       - name: noctalia validate (zero-warning gate)
         run: |
           noctalia config validate ~/.config/noctalia/config.toml 2>&1 | tee /tmp/noctalia.log
