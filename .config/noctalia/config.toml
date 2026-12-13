@@ -238,13 +238,14 @@ wallpaper_scheme = "m3-content"
 # Wallpaper directory, default image, favourites, rotation
 [wallpaper]
 directory = "/usr/share/backgrounds/ultramarine-linux"
+transition = [ "fade" ] # local: single quick fade (was wipe at 1500ms default)
+transition_duration = 400
 # fill_mode = "crop"       # default: "center"|"crop"|"fit"|"stretch"|"repeat"|"span"
 # fill_color = "surface"   # default "#111111"; a palette role is preferred
 # transition_duration = 1500 # ms, default
 # directory_dark = ""      # optional per-theme-mode directories
 # directory_light = ""
 edge_smoothness = 0.0
-transition = [ "wipe" ]
 
     [wallpaper.automation]
     recursive = true
@@ -336,6 +337,21 @@ show_labels = false
 battery_percentage_changed = "NOCTALIA_BATTERY_THRESHOLD=20 ~/.config/noctalia/hooks/battery-threshold.sh"
 session_locked = ["playerctl pause", "noctalia msg bar-hide"]
 session_unlocked = ["noctalia msg bar-show"]
+
+# Toasts/OSD anchored bottom-right, above the bottom bar and near the
+# cursor's rest position (upstream defaults sit at the top, far from the bar).
+[notification]
+position = "bottom_right"
+layer = "top"
+follow_focused_output = true
+width = 380
+max_visible = 3
+offset_y = 42
+
+[osd]
+position = "bottom_right"
+hide_delay_ms = 1600
+offset_y = 42
 
 # === Option catalog (inactive) ===
 # Every Noctalia setting not set above, taken from upstream example.toml
