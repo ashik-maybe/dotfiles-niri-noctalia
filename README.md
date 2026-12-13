@@ -16,7 +16,6 @@ with GNU Stow. A Luciole file-manager base config is also included.
 | `.config/noctalia/config.toml` | Shell, bar, theme, wallpaper, widgets |
 | `.config/luciole/config.toml` | Luciole base preferences |
 | `.config/umbriel/config.toml` | Umbriel compositor (alternative session), packaged stock + commented catalog |
-| `.config/autostart/geoclue-demo-agent.desktop` | Masks the geoclue demo agent autostart entry |
 
 **Niri overrides** (stock keyboard shortcuts are not overridden):
 
@@ -83,8 +82,6 @@ umbriel config validate                                # if Umbriel is installed
 luciole config validate ~/.config/luciole/config.toml   # if Luciole is installed
 ```
 
-Or run `./validate.sh` from the clone to check every deployed
-config in one pass (missing optional components are skipped).
 All should pass with no warnings.
 
 ## Updating and uninstalling
