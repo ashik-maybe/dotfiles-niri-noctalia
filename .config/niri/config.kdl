@@ -118,16 +118,26 @@ cursor {
 //     tab-indicator {
 //         hide-when-single-tab
 //     }
+//     shadow {
+//         on
+//         softness 30
+//         spread 5
+//         offset x=0 y=5
+//         color "#00000070"
+//     }
+//     // Negative struts emulate inner-only gaps (distro already uses -4 top/bottom):
+//     // struts {
+//     //     left -16
+//     //     right -16
+//     // }
+//     background-color "#003300"
+//     fullscreen-backdrop-color "#000000ff"   // "transparent" allows see-through fullscreen
+//     // Gradients (border/focus-ring/tab-indicator/insert-hint):
+//     // focus-ring {
+//     //     active-gradient from="#80c8ff" to="#bbddff" angle=45
+//     // }
 // }
 
-// Keyboard repeat (values shown are the niri defaults; this nicety is
-// deliberately left at the niri approach, not the GNOME host values).
-// input {
-//     keyboard {
-//         repeat-delay 600
-//         repeat-rate 25
-//     }
-// }
 
 // Background blur (niri 26.04+). Values shown are the defaults.
 // blur {
@@ -148,14 +158,6 @@ cursor {
 //     }
 // }
 
-// Recent-windows switcher highlight (Noctalia's generated
-// noctalia.kdl already sets these colors from the palette).
-// recent-windows {
-//     highlight {
-//         active-color "#f7e9a8"
-//         urgent-color "#da4453"
-//     }
-// }
 
 // Environment for programs spawned by niri (ELECTRON_OZONE_PLATFORM_HINT
 // is already set by Ultramarine's ultramarine.kdl).
@@ -227,6 +229,7 @@ cursor {
 // noctalia.kdl currently sets only the highlight colors.
 
 // --- Input additions (distro input{} already catalogs touchpad/mouse) ---
+// Keyboard repeat deliberately stays at niri defaults (not host values).
 // Keyboard layout is fetched from systemd-localed when xkb{} is empty.
 // input {
 //     keyboard {
@@ -248,27 +251,6 @@ cursor {
 //     }
 // }
 
-// --- Layout additions not set by the distro config ---
-// layout {
-//     shadow {
-//         on
-//         softness 30
-//         spread 5
-//         offset x=0 y=5
-//         color "#00000070"
-//     }
-//     // Negative struts emulate inner-only gaps (distro already uses -4 top/bottom):
-//     // struts {
-//     //     left -16
-//     //     right -16
-//     // }
-//     background-color "#003300"
-//     fullscreen-backdrop-color "#000000ff"   // "transparent" allows see-through fullscreen
-//     // Gradients (border/focus-ring/tab-indicator/insert-hint):
-//     // focus-ring {
-//     //     active-gradient from="#80c8ff" to="#bbddff" angle=45
-//     // }
-// }
 
 // --- Animations (defaults shown; "off" or "slowdown <factor>" at top level) ---
 // animations {
