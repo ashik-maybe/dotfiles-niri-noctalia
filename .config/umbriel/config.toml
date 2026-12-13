@@ -473,14 +473,19 @@ modal = false
 
 # Bundled effect presets (included above): reveal on window-in, squash on
 # move, pulse border on the focused window. Same set as dotfiles-umbriel.
+[animation]
+enabled = true
+duration_ms = 150 # local: shorter animations = less render time, still fully animated
+curve = "easeout"
+
 [animation.windows_in]
 effect = "reveal"
 
 [animation.windows_move]
 effect = "squash"
 
-[effects]
-border = "pulse"
+# No [effects] border preset: pulse was a perpetual GPU shader on the
+# focused window. One-shot reveal/squash effects are kept (transient only).
 
 # ==============================================================================
 # Layout
