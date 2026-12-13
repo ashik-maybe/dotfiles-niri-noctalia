@@ -353,6 +353,18 @@ position = "bottom_right"
 hide_delay_ms = 1600
 offset_y = 42
 
+# Glanceable clock on the lock screen (output-less; ephemeral surface,
+# so no desktop-clutter concern). Same block as dotfiles-umbriel.
+[lockscreen_widgets]
+enabled = true
+widget_order = ["clock_main"]
+
+[lockscreen_widgets.widget.clock_main]
+type = "clock"
+
+[lockscreen_widgets.widget.clock_main.settings]
+format = "{:%-I:%M %p}"
+
 # === Option catalog (inactive) ===
 # Every Noctalia setting not set above, taken from upstream example.toml
 # v5.7.0 (all settings at their defaults; comments verbatim), grouped by
