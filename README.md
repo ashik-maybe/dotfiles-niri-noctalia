@@ -1,4 +1,4 @@
-# dotfiles-niri-noctalia
+# Niri, Umbriel & Noctalia — Ultramarine-first dotfiles
 
 [![Ultramarine](https://img.shields.io/badge/Ultramarine-45-blue)](https://ultramarine-linux.org)
 [![Niri](https://img.shields.io/badge/Niri-26.04-informational)](https://github.com/YaLTeR/niri)
