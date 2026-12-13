@@ -284,7 +284,7 @@ enabled = false
 show_label = false
 
 [widget.clock]
-format = "{:%-I:%M %p %m/%d/%y}"
+format = "{:%-I:%M %p %d/%m/%y}"
 # vertical_format = ""       # default: format with ":" split over lines
 # tooltip_format = ""        # default: hover format
 # timezone = ""              # default: system local time
