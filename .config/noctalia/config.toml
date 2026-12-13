@@ -218,7 +218,7 @@ label = "SSH host"
 global = false
 
 [shell.window_switcher]
-    style = "compact"
+    style = "icons" # stationary tiles, highlight moves (compact centered/rotated the selection)
 
 # Palette source/mode and app theming templates
 [theme]
@@ -280,6 +280,9 @@ enabled = false
 # settings, spacer, sysmon, taskbar, text, theme_mode, tray, volume,
 # wallpaper, weather, workspaces. Per-widget keys: /noctalia/bar/widgets/
 # Per-widget options for widgets placed on the bar
+[widget.battery]
+show_label = true # local: percentage next to glyph
+
 [widget.brightness]
 show_label = false
 
