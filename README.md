@@ -15,6 +15,7 @@ with GNU Stow. A Luciole file-manager base config is also included.
 | `.config/niri/config.kdl` | Ultramarine distro includes, then local overrides (below) |
 | `.config/noctalia/config.toml` | Shell, bar, theme, wallpaper, widgets |
 | `.config/luciole/config.toml` | Luciole base preferences |
+| `.config/umbriel/config.toml` | Umbriel compositor (alternative session), packaged stock + commented catalog |
 | `.config/autostart/geoclue-demo-agent.desktop` | Masks the geoclue demo agent autostart entry |
 
 **Niri overrides** (stock keyboard shortcuts are not overridden):
@@ -107,6 +108,7 @@ Primary sources for the configuration in this repo:
 - [Niri documentation](https://niri-wm.github.io/niri/Getting-Started.html) — compositor configuration
 - [Noctalia documentation](https://docs.noctalia.dev/noctalia/) — shell configuration and theming
 - [Luciole documentation](https://docs.noctalia.dev/luciole/) — file manager configuration
+- [Umbriel documentation](https://docs.noctalia.dev/umbriel/) — alternative compositor configuration
 
 ## License
 
