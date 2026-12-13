@@ -105,6 +105,10 @@ compositor (no shared values are forced across them):
 | Mouse resize | `Mod`+right-drag (+ double-click edges) | Modifier-free edge/gap drag (`tiled_edge_resize`) |
 | Keybinds | Ultramarine stock, untouched | Aligned to the Ultramarine set |
 
+Window decorations: niri relies on application-drawn decorations
+(`prefer-no-csd false`); Umbriel additionally falls back to its own
+title bars for apps with no decoration preference.
+
 Known gaps: neither compositor synthesizes scroll momentum;
 "center all visible columns" and the screen-reader toggle exist
 only on niri. Sensitivity values are starting points to feel-test
