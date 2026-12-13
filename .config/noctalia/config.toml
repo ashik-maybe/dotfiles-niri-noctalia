@@ -81,6 +81,8 @@ radius_top_right = 12
 # Mouse to bottom-left corner opens the launcher
 [hot_corners.bottom_left]
 action = "launcher"
+# Other corners use the same shape; action values are documented under
+# Desktop > Window switcher and hot corners.
 
 # Idle actions: lock, screen-off, suspend timers
 [idle]
@@ -116,6 +118,20 @@ custom_schedule = false
 
 # Notifications daemon/history: [notification] section unset in the
 # shipped config, so documented defaults apply; see Services > Notifications.
+# Notifications (section unset; defaults shown):
+# [notification]
+# enable_daemon = true
+# position = "top_right"   # top_right|top_left|top_center|bottom_right|bottom_left|bottom_center
+# layer = "overlay"        # "top" | "overlay"
+# show_progress_bar = true
+# width = 360              # px before scale, 240..500
+# max_visible = 0          # 0 = fill screen space
+# keep_dismissed_in_history = true
+# group_by_app = true
+# history_retention_hours = 0  # 0 keeps history indefinitely
+# Per-sender filters: [notification.filter.<name>] match/match_content,
+# show_toast, save_history, play_sound, bypass_dnd, allow_permanent,
+# override_duration, allowed_urgencies. See Services > Notifications.
 # kenn/keybind-cheatsheet plugin placement
 [plugin_settings."kenn/keybind-cheatsheet"]
 cheatsheet_placement = "attached"
@@ -129,6 +145,12 @@ enabled = [ "kenn/keybind-cheatsheet" ]
 # Shell-wide settings: borders, fonts, launcher, panels, screenshots, privacy
 [shell]
 setup_wizard_enabled = false
+# Clipboard (keys live under [shell]; defaults shown):
+# clipboard_enabled = true
+# clipboard_keep_from_closed_apps = true
+# clipboard_history_max_entries = 100   # 10..10000 unpinned entries
+# clipboard_auto_paste = "auto"       # "off"|"auto"|"ctrl_v"|"ctrl_shift_v"|"shift_insert"
+# clipboard_confirm_clear_history = true
 button_borders = false
 card_borders = false
 font_family = "Noto Sans"
@@ -235,6 +257,16 @@ transition = [ "wipe" ]
 [weather]
 enabled = false
 
+# Shared widget keys (any [widget.<name>], defaults shown):
+# type = "<widget-type>", enabled = true, scale = 1.0, font_scale = 1.0,
+# custom_label = "", show_glyph = true, peek = false,
+# glyph_position = "before", peek_delay_ms = 100.
+# Built-in types: active_window, audio_visualizer, battery, bluetooth,
+# brightness, caffeine, clipboard, clock, color_picker, control-center,
+# custom_button, keyboard_layout, launcher, lock_keys, media, network,
+# nightlight, notifications, power_profile, privacy, screenshot, session,
+# settings, spacer, sysmon, taskbar, text, theme_mode, tray, volume,
+# wallpaper, weather, workspaces. Per-widget keys: /noctalia/bar/widgets/
 # Per-widget options for widgets placed on the bar
 [widget.brightness]
 show_label = false
