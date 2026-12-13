@@ -102,10 +102,13 @@ cursor {
     hide-when-typing
 }
 
-// Files: Mod+E opens Luciole (replaces the distro Nautilus bind;
-// all other stock binds untouched — binds merge per chord across includes).
+// Deliberate overrides (binds merge per chord across includes; all
+// other stock binds untouched): Mod+E opens Luciole (was distro
+// Nautilus); Mod+Return opens the fastest available terminal
+// ($TERMINAL wins, then foot > alacritty > kitty > gnome-terminal > ghostty).
 binds {
     Mod+E repeat=false hotkey-overlay-title="Open Files: Luciole" { spawn "luciole"; }
+    Mod+Return repeat=false hotkey-overlay-title="Open Terminal" { spawn-sh "for t in \"${TERMINAL:-}\" foot alacritty kitty gnome-terminal ghostty; do [ -n \"$t\" ] && command -v \"$t\" >/dev/null 2>&1 && exec \"$t\"; done"; }
 }
 
 // Overview thumbnails larger than the 0.5 default for mouse picking.
