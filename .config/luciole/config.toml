@@ -11,6 +11,9 @@ remember_recent = false
 show_recent = false
 remember_folder_views = true
 chooser_show_preview = true
+expandable_folders = true # local: folder tree in List view
+chooser_view_mode = "miller" # local: column drilling in file dialogs
+chooser_start_folder = "last" # local: dialogs reopen at last picked folder
 time_format = "12h"
 
 # Views and density
@@ -88,7 +91,6 @@ time_format = "12h"
 # show_network = true
 # remember_recent = true            # overridden to false above
 # show_recent = true                # overridden to false above
-# expandable_folders = false
 
 # Folder sizes and disk usage
 # calculate_folder_sizes = true
@@ -98,8 +100,6 @@ time_format = "12h"
 # Preview pane and file-picker windows
 # show_preview = true
 # chooser_show_preview = false      # overridden to true above
-# chooser_start_folder = "home"     # "home" | "last"
-# chooser_view_mode = "list"
 # chooser_sort_by = "name"
 # chooser_sort_descending = false
 # chooser_directories_first = true
