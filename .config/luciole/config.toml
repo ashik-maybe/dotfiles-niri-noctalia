@@ -1,0 +1,6 @@
+[browser]
+remember_recent = false
+show_recent = false
+remember_folder_views = true
+terminal_command = "alacritty"
+chooser_show_preview = true
