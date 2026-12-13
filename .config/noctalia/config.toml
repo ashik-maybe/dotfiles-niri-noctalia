@@ -208,7 +208,6 @@ time_format = "{:%-I:%M %p}"
 
     [shell.screenshot]
     annotate = true
-    copy_on_close = true
 
     [shell.window_switcher]
     style = "compact"
