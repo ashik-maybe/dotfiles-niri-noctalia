@@ -24,7 +24,7 @@ with GNU Stow. A Luciole file-manager base config is also included.
 - Focus follows the pointer without scrolling the view to focus
 - Pointer warps into newly focused windows (`warp-mouse-to-focus`)
 - Touchpad: speed 0.3, adaptive acceleration, clickfinger,
-  tap-to-click, disable-while-typing (including TrackPoint),
+  tap-to-click, disable-while-typing (including pointing sticks),
   natural and two-finger scrolling
 - Firefox Picture-in-Picture opens floating at the bottom-right
   without stealing focus

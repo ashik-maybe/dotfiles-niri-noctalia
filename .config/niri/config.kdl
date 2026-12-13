@@ -32,7 +32,7 @@ include optional=true "noctalia.kdl"
 // prefer-no-csd; restart apps after changing this to fully apply.
 prefer-no-csd false
 
-// Touchpad: matched to GNOME/mutter feel on the Synaptics pad (speed 0.3,
+// Touchpad: matched to GNOME/mutter feel on the host pad (speed 0.3,
 // adaptive acceleration, clickfinger clicks, tap-to-click, disable while
 // typing, natural + two-finger scroll). No drag-lock or middle-emulation
 // (off in GNOME). Complete block on purpose: pointing-device sections
