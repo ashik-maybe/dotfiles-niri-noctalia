@@ -221,6 +221,14 @@ numlock_toggle = true
 "Mod+Slash" = { action = "cheatsheet-toggle", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 "Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Alt+Backslash" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Super+Alt+Backslash" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Shift+Alt+Backslash" = { action = "spawn noctalia msg screenshot-window", repeat = false }
 "Ctrl+Alt+Delete" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Super+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
