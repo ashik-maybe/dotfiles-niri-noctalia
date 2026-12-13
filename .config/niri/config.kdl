@@ -18,6 +18,10 @@ input {
     // Focus follows the pointer, but never scrolls the view to do it.
     focus-follows-mouse max-scroll-amount="0%"
 
+    // After keyboard-driven focus changes, move the pointer into the
+    // newly focused window so the next click/scroll lands there.
+    warp-mouse-to-focus
+
     touchpad {
         tap
         dwt
