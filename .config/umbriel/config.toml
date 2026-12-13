@@ -108,6 +108,11 @@ radius = 3
 # decorations and buttons, same as the niri session.
 [appearance.title_bar]
 mode = "off"
+
+# Tab bar only when a column actually holds multiple tabs — no lone
+# tab pill ("Alacritty"/"Firefox") above single windows.
+[appearance.tab_bar]
+hide_when_single = true
 # Use "negotiated" to hide bars on Wayland windows that do not negotiate decorations.
 # Use "forced" to always show bars, or "off" to hide them. Window rules can override this.
 # height = 28
