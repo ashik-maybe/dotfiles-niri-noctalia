@@ -31,7 +31,7 @@ with GNU Stow. A Luciole file-manager base config is also included.
 
 **Noctalia:**
 
-- Builtin dark palette (`theme.source = "builtin"`)
+- Builtin dark palette (`theme.source = "builtin"`), including the Luciole template
 - Activity tracking off: launcher usage history, screen time, telemetry
 - Offline mode on (no background HTTP fetches)
 - 12-hour clocks (`shell.time_format` and the clock widget)
@@ -42,12 +42,17 @@ with GNU Stow. A Luciole file-manager base config is also included.
 
 - Recent-files history off (`remember_recent`, `show_recent`)
 - Per-folder view/sort memory and preview in file dialogs on
+- Timestamps in 12-hour format
 
 Generated and app-managed files are not tracked: Noctalia generates
 `~/.config/niri/noctalia.kdl` from the palette (niri includes it
 optionally), and both shells keep GUI overrides in untracked
 `settings.toml` files that take precedence over the tracked configs
 listed above. Durable settings belong in the tracked files.
+
+The tracked configs also contain commented option catalogs:
+active lines are the current values, commented lines are inactive
+documented options that can be uncommented to tweak.
 
 ## Requirements
 
