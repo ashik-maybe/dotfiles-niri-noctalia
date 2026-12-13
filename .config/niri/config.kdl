@@ -49,3 +49,110 @@ window-rule {
 cursor {
     hide-when-typing
 }
+
+// ---------------------------------------------------------------------------
+// Commented option catalog (inactive).
+//
+// Everything below is commented out and has no effect. It collects
+// documented niri options that the Ultramarine distro config does not
+// mention, so tweaks can be made by uncommenting a block in place
+// (after the includes above, where it overrides the distro value).
+// Sources: https://niri-wm.github.io/niri/Configuration%3A-Gestures.html
+//          https://niri-wm.github.io/niri/Configuration%3A-Miscellaneous.html
+//          https://niri-wm.github.io/niri/Getting-Started.html
+// ---------------------------------------------------------------------------
+
+// Touchpad/mouse gestures tuning (values shown are the defaults).
+// Niri's built-in swipes (3-finger columns/workspaces, 4-finger
+// overview) are not configured here; this section tunes drag-and-drop
+// edge scrolling and hot corners.
+// gestures {
+//     hot-corners {
+//         top-left
+//         // top-right
+//         // bottom-left
+//         // bottom-right
+//         // off
+//     }
+//     dnd-edge-view-scroll {
+//         trigger-width 30
+//         delay-ms 100
+//         max-speed 1500
+//     }
+//     dnd-edge-workspace-switch {
+//         trigger-height 50
+//         delay-ms 100
+//         max-speed 1500
+//     }
+// }
+
+// Layout additions not present in the distro config.
+// layout {
+//     always-center-single-column
+//     default-column-display "tabbed"
+//     tab-indicator {
+//         hide-when-single-tab
+//     }
+// }
+
+// Keyboard repeat (values shown are the niri defaults; this nicety is
+// deliberately left at the niri approach, not the GNOME host values).
+// input {
+//     keyboard {
+//         repeat-delay 600
+//         repeat-rate 25
+//     }
+// }
+
+// Background blur (niri 26.04+). Values shown are the defaults.
+// blur {
+//     // off
+//     passes 3
+//     offset 3.0
+//     noise 0.02
+//     saturation 1.5
+// }
+
+// Overview (values shown are examples). Note: with Noctalia's backdrop
+// enabled (Ultramarine Option 1), backdrop-color is only a fallback.
+// overview {
+//     zoom 0.5
+//     backdrop-color "#262626"
+//     workspace-shadow {
+//         off
+//     }
+// }
+
+// Recent-windows switcher highlight (Noctalia's generated
+// noctalia.kdl already sets these colors from the palette).
+// recent-windows {
+//     highlight {
+//         active-color "#f7e9a8"
+//         urgent-color "#da4453"
+//     }
+// }
+
+// Environment for programs spawned by niri (ELECTRON_OZONE_PLATFORM_HINT
+// is already set by Ultramarine's ultramarine.kdl).
+// environment {
+//     QT_QPA_PLATFORM "wayland"
+//     DISPLAY null
+// }
+
+// Xwayland satellite integration (currently distro default: on).
+// xwayland-satellite {
+//     off
+//     // path "xwayland-satellite"
+// }
+
+// Clipboard: disable the primary selection (middle-click paste).
+// clipboard {
+//     disable-primary
+// }
+
+// Debug: force a specific render device (black-screen troubleshooting
+// on some hardware; see Getting Started). honor-xdg-activation is
+// already enabled by Ultramarine.
+// debug {
+//     render-drm-device "/dev/dri/renderD128"
+// }
