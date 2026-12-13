@@ -17,7 +17,7 @@ tint_intensity = 0.0
 capsule = true
 center = [ "taskbar" ]
 concave_edge_corners = false
-end = [ "tray", "notifications", "keybinds", "group:g1", "clock", "control-center" ]
+end = [ "privacy", "tray", "notifications", "keybinds", "group:g1", "clock", "control-center" ] # privacy first: capture indicators stay visible
 font_family = "Noto Sans"
 # corner_radius_scale = 1.0   # default: 0 square .. 2 extra rounded
 # show_close_buttons = true   # default
@@ -209,7 +209,15 @@ time_format = "{:%-I:%M %p}"
     [shell.screenshot]
     annotate = true
 
-    [shell.window_switcher]
+    [shell.launcher.dmenu.entry.ssh]
+command = "awk '/^Host /{print $2}' ~/.ssh/config"
+exec = "alacritty -e ssh {selection}"
+prefix = "ssh"
+glyph = "terminal"
+label = "SSH host"
+global = false
+
+[shell.window_switcher]
     style = "compact"
 
 # Palette source/mode and app theming templates
