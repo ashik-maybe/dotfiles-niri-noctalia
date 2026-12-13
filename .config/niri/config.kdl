@@ -113,6 +113,18 @@ overview {
     zoom 0.65
 }
 
+// Hotkey overlay: skip at startup (distro default, restated for merge
+// completeness) and only list bound binds.
+hotkey-overlay {
+    skip-at-startup
+    hide-not-bound
+}
+
+// Snappier animations globally (distro springs untouched, just faster).
+animations {
+    slowdown 0.85
+}
+
 // Window shadows for depth (floating windows read clearly against tiled ones).
 layout {
     shadow {
