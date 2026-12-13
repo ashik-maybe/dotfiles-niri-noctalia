@@ -99,6 +99,15 @@ stow -D .                        # remove the symlinks from $HOME
   Those distro files are not vendored in this repo.
 - Tested with niri 26.04 and Noctalia v5.7.0 on Ultramarine 45.
 
+## Documentation
+
+Primary sources for the configuration in this repo:
+
+- [Ultramarine Niri wiki](https://wiki.ultramarine-linux.org/en/usage/niri/) — distro decisions
+- [Niri documentation](https://niri-wm.github.io/niri/Getting-Started.html) — compositor configuration
+- [Noctalia documentation](https://docs.noctalia.dev/noctalia/) — shell configuration and theming
+- [Luciole documentation](https://docs.noctalia.dev/luciole/) — file manager configuration
+
 ## License
 
 No license is granted. These are personal configurations shared for
