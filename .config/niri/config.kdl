@@ -1,3 +1,26 @@
+// Effective Ultramarine stack (values live in distro files, for
+// reference when tweaking — this file only adds overrides):
+//   spawn-at-startup "noctalia" (/etc/niri/config.kdl)
+//   layout: gaps 8, struts top/bottom -4, focus-ring off, border on
+//     width 2, preset widths 1/3, 1/2, 2/3 (ultramarine.kdl + distro)
+//   global window-rule: geometry-corner-radius 12 + clip-to-geometry
+//   input: keyboard xkb from localectl, numlock on, mouse
+//     accel-profile "flat" (distro); touchpad/focus overrides below
+//   binds: upstream defaults in /etc, then noctalia-binds.kdl
+//     overrides — Mod+Space/Mod+D launcher, Mod+Semicolon control
+//     center, Mod+Shift+Comma settings, Alt+Tab switcher hold,
+//     Mod+Slash hotkey overlay, Super+Alt+L lock, Mod+Shift+E /
+//     Ctrl+Alt+Delete session menu (overriding upstream quit),
+//     XF86/Mod volume-brightness-media (allow-when-locked),
+//     Print/Mod+S/Mod+Shift+S/Shift+Print screenshots via Noctalia
+//   rules: portal file pickers float, password managers blocked
+//     from screen capture, Steam toasts bottom-right, calculator
+//     floats (ultramarine.kdl); backdrop layer-rule places
+//     ^noctalia-backdrop within the overview backdrop
+//   misc: screenshot-path null (Noctalia handles), ELECTRON_OZONE_
+//     PLATFORM_HINT=auto, hotkey-overlay skip-at-startup,
+//     honor-xdg-activation-with-invalid-serial, lid-close ->
+//     systemctl suspend-then-hibernate (switch-events in distro)
 include "/etc/niri/config.kdl"
 include optional=true "noctalia.kdl"
 
