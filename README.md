@@ -92,6 +92,24 @@ cd ~/dotfiles-niri && git pull   # update; stowed files follow the clone
 stow -D .                        # remove the symlinks from $HOME
 ```
 
+## Input parity
+
+Touchpad and mouse behaviour is configured natively in each
+compositor (no shared values are forced across them):
+
+| Concern | Niri | Umbriel |
+|---|---|---|
+| Focus follows pointer | `focus-follows-mouse` (0% scroll) + warp-to-focus | `sloppy` focus, 0.0 max scroll, 500 ms hover-raise delay |
+| Touchpad | Tap, dwt/dwtp, tap-button-map, two-finger scroll, speed 0.3 adaptive, clickfinger, disabled on external mouse | Tap, tap-button-map, `drag_lock="timeout"`, two-finger scroll, disabled on external mouse, device-default sensitivity |
+| Gestures | Built-in 3-finger columns/workspaces, 4-finger overview | 3-finger workspaces; 4-finger all directions remapped to overview/spread |
+| Mouse resize | `Mod`+right-drag (+ double-click edges) | Modifier-free edge/gap drag (`tiled_edge_resize`) |
+| Keybinds | Ultramarine stock, untouched | Aligned to the Ultramarine set |
+
+Known gaps: neither compositor synthesizes scroll momentum;
+"center all visible columns" and the screen-reader toggle exist
+only on niri. Sensitivity values are starting points to feel-test
+per machine.
+
 ## Notes
 
 - **Ultramarine-specific.** The Niri config includes
