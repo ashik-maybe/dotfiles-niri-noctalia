@@ -93,7 +93,7 @@ autostart = ["noctalia"]
 lid_close = "noctalia msg session lock-and-suspend"
 
 [appearance]
-prefer_no_csd = true
+prefer_no_csd = false # apps draw own decorations; Umbriel title bar off (below)
 
 [appearance.blur]
 radius = 3
@@ -103,11 +103,11 @@ radius = 3
 # client_requests = true
 
 # Title bar with modifier-free dragging and floating frame resizing.
-# Local choice: follow client decoration preferences — apps with their
-# own headerbar keep it (no duplicates), apps with no preference get
-# Umbriel's bar with minimize/maximize/close buttons.
+# Local choice: off globally — no centered title pill (e.g. "Firefox"
+# on new tabs). With prefer_no_csd=false above, apps draw their own
+# decorations and buttons, same as the niri session.
 [appearance.title_bar]
-mode = "on"
+mode = "off"
 # Use "negotiated" to hide bars on Wayland windows that do not negotiate decorations.
 # Use "forced" to always show bars, or "off" to hide them. Window rules can override this.
 # height = 28
@@ -817,7 +817,7 @@ action = "overview-open"
 # drag_opacity = 0.75
 # opaque_fullscreen = true
 # outer_border_width = 0
-# prefer_no_csd = true        # active value under [appearance] above
+# prefer_no_csd = false       # active value under [appearance] above
 
 # --- appearance.shadow ---
 # offset_x = 2
