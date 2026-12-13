@@ -13,7 +13,11 @@
 # Optional split configuration
 # https://docs.noctalia.dev/umbriel/configuration/#include
 [include]
-files = []
+files = [
+  "/usr/share/umbriel/effects/animation/reveal/effect.toml",
+  "/usr/share/umbriel/effects/animation/squash/effect.toml",
+  "/usr/share/umbriel/effects/border/pulse/effect.toml",
+]
 
 [include.optional]
 files = ["noctalia.toml"]
@@ -458,6 +462,17 @@ modal = false
 "Mod+Alt+Shift+Grave" = { action = "scratchpad-toggle files", repeat = false }
 "Mod+Ctrl+Grave" = { action = "window-restore-from-scratchpad terminal", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next terminal"
+
+# Bundled effect presets (included above): reveal on window-in, squash on
+# move, pulse border on the focused window. Same set as dotfiles-umbriel.
+[animation.windows_in]
+effect = "reveal"
+
+[animation.windows_move]
+effect = "squash"
+
+[effects]
+border = "pulse"
 
 # ==============================================================================
 # Layout
