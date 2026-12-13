@@ -56,6 +56,82 @@ native Umbriel gestures/edge-resize on Umbriel; Noctalia builtin
 dark palette, activity tracking off, offline mode, 12-hour clocks;
 Firefox Picture-in-Picture floats bottom-right without stealing focus.
 
+<details>
+<summary><strong>Guide for new users</strong> — what this setup is, how to move around, and how to tweak safely</summary>
+
+### What you get
+
+Two compositor sessions (pick at login) sharing one shell:
+
+- **Niri** — scrolling tiling: windows sit side-by-side in columns
+  that slide horizontally; workspaces stack vertically.
+- **Umbriel** — alternative compositor with four layouts
+  (scrolling by default) and its own title bars.
+- **Noctalia** — bottom bar, launcher, control center,
+  notifications, lock screen, wallpaper and theming for both.
+- **Luciole** — optional file manager (see Installation).
+
+Nothing here needs memorised shortcuts to use: click windows and
+bar icons, or press `Mod+Space` / move the pointer to the top-left
+corner for the overview, then click where you want to go.
+
+### Moving around
+
+- **Launcher:** `Mod+Space` (or click the launcher icon) — type to search apps.
+- **Overview:** `Alt+Space`, `Mod+O`, four-finger swipe up, or the
+  top-left hot corner — click a window or workspace to jump there.
+- **Workspaces:** `Mod+1`–`9`, `Mod+Scroll`, or three-finger swipe up/down.
+- **Windows:** click to focus (focus also follows the pointer),
+  drag with `Mod` + left button to move, `Mod` + right button to
+  resize; double-click a window edge resets its width/height.
+  Close buttons live on each window's titlebar.
+- **Floating:** `Mod+V` toggles floating; `Mod+R` cycles widths;
+  `Mod+F` maximizes the column, `Mod+Shift+F` fullscreen.
+- Full default shortcut list: [Ultramarine wiki](https://wiki.ultramarine-linux.org/en/usage/niri/).
+
+### Touchpad and mouse gestures
+
+| Gesture | Niri | Umbriel |
+|---|---|---|
+| 3-finger swipe ↔ | scroll columns | switch workspace / scroll strip |
+| 3-finger swipe ↕ | switch workspace | switch workspace |
+| 4-finger swipe ↑↓ | overview | overview / spread overview |
+| 4-finger swipe ←→ | — (system) | overview / spread overview |
+| Top-left corner dwell | overview | overview |
+| Drag window | `Mod` + left-drag (right-click mid-drag toggles floating) | `Mod` + drag, or drag the title bar |
+| Resize | `Mod` + right-drag, double-click edges | drag edges/corners, incl. tiled edges without a modifier |
+| Scroll wheel + `Mod` | switch workspaces / columns | switch workspaces / columns |
+
+Touchpad basics on both: tap to click, two-finger tap = right-click,
+three-finger tap = middle-click, two-finger scrolling. The pad is
+ignored while typing, and while an external mouse is connected.
+
+### Tweaking safely
+
+1. Open the tracked config (e.g. `~/.config/niri/config.kdl`).
+   Active lines are current values; commented lines in the catalogs
+   are inactive documented options — uncomment one at a time.
+2. Save (both compositors reload live), then run the matching
+   validate command from Verification. Fix errors before adding more.
+3. Settings made in the Noctalia/Luciole GUIs are stored in separate
+   `settings.toml` files that **win over** these files. If a change
+   here seems ignored, that file is why — put durable settings here.
+4. Never edit `/etc/niri/config.kdl` directly; overrides belong in
+   `~/.config/niri/config.kdl` below the includes, so distro updates
+   keep flowing in.
+
+### If something looks wrong
+
+- **Black screen (VM):** enable 3D acceleration in the VM display settings.
+- **Config error:** a panel/notification shows the file and line;
+  the validate commands in Verification print the same diagnostics.
+- **Colors not applying to an app:** run `noctalia msg templates-apply`,
+  then restart the app (window decorations need an app restart too).
+- **A setting has no effect:** check the GUI `settings.toml`
+  precedence note above; move that file aside to test.
+
+</details>
+
 ## Installation
 
 ### A. Ultramarine (tested path)
