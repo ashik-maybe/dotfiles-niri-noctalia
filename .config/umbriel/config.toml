@@ -103,11 +103,14 @@ radius = 3
 # client_requests = true
 
 # Title bar with modifier-free dragging and floating frame resizing.
-# Local choice: off globally — no centered title pill (e.g. "Firefox"
-# on new tabs). With prefer_no_csd=false above, apps draw their own
-# decorations and buttons, same as the niri session.
+# Local choice: negotiated — bar only where an app requests server-side
+# decorations (drag handle/buttons for headerbar-less apps); CSD apps
+# keep their own. Slim left-aligned strip, not a centered pill.
+# With prefer_no_csd=false above, apps draw their own decorations.
 [appearance.title_bar]
-mode = "off"
+mode = "negotiated"
+height = 28
+title_align = "left"
 
 # Tab bar only when a column actually holds multiple tabs — no lone
 # tab pill ("Alacritty"/"Firefox") above single windows.
@@ -728,6 +731,11 @@ blur_optimized = false
 enabled = true
 delay_ms = 500
 action = "overview-open"
+
+[hot_corners.bottom_left]
+enabled = true
+delay_ms = 500
+action = "spawn noctalia msg panel-toggle launcher"
 
 # Window-rule opacity and blur fade on focus changes by default. Disable this
 # independently of border fades, or choose its own duration and curve.
