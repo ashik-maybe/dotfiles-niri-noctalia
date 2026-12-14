@@ -93,10 +93,11 @@ autostart = ["noctalia"]
 lid_close = "noctalia msg session lock-and-suspend"
 
 [appearance]
-prefer_no_csd = false # apps draw own decorations; Umbriel title bar off (below)
+prefer_no_csd = false # apps draw own decorations; negotiated title bar below
 
 [appearance.blur]
 radius = 3
+passes = 1 # local: half the blur passes (stock default 2)
 
 # Applications using ext_background_effect_v1 ask for blur on their own surface.
 # Set to false to ignore their requests by default; window rules can override it.
