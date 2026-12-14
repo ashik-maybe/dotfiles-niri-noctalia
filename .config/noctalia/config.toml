@@ -365,6 +365,20 @@ type = "clock"
 [lockscreen_widgets.widget.clock_main.settings]
 format = "{:%-I:%M %p}"
 
+# local: shell animations finish sooner (transient only).
+[shell.animation]
+enabled = true
+speed = 1.5
+
+# local: stats poll slowly — no sysmon widget in the lanes, so the
+# upstream 2-5s defaults would wake the CPU for data nothing displays.
+[system.monitor]
+cpu_poll_seconds = 30.0
+memory_poll_seconds = 30.0
+network_poll_seconds = 30.0
+gpu_poll_seconds = 0.0
+disk_poll_seconds = 60.0
+
 # === Option catalog (inactive) ===
 # Every Noctalia setting not set above, taken from upstream example.toml
 # v5.7.0 (all settings at their defaults; comments verbatim), grouped by
